@@ -1,0 +1,58 @@
+@startuml
+title Course Registration - Final Sequence Diagram (R1-R5)
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+autonumber
+
+actor Student
+participant "CatalogPage" as UI
+participant "RegistrationService" as RS <<technical>>
+participant "EnrollmentRepository" as ER <<technical>>
+participant "CourseOffering" as CO
+participant "Enrollment" as EN
+
+== Catalog browsing (R1) ==
+Student -> UI : openCatalog(semester)
+UI -> RS : listOfferings(semester)
+RS -> CO : course.courseCode, course.title, availablePlaces()
+CO --> RS : offering data
+RS --> UI : list(courseCode, title, offeringId, availablePlaces)
+UI --> Student : display catalog (no place is reserved)
+
+== Selection and request ==
+Student -> UI : selectOffering(offeringId)
+Student -> UI : requestRegistration(offeringId)
+UI -> RS : register(studentId, offeringId)
+
+== Atomic operation: final checks + creation (R2, R3, R4, R5) ==
+note over RS, ER
+  <<atomic>> The two final checks and the creation of the
+  Enrollment run as ONE indivisible operation (for example one
+  database transaction with a lock on the offering), so two
+  competing requests cannot take the same last place.
+end note
+RS -> ER : checkAndCreate(studentId, offeringId)
+activate ER
+ER -> ER : exists(studentId, offeringId)?
+ER -> CO : capacity, enrolledCount()
+CO --> ER : capacity, enrolledCount
+
+alt already enrolled (R3, R5)
+  ER --> RS : rejected(reason = "already enrolled")
+  note right of ER : No Enrollment created.\nEnrollment count unchanged.
+  RS --> UI : rejection("already enrolled")
+  UI --> Student : show message "already enrolled"
+else not enrolled AND enrolledCount >= capacity (R2, R5)
+  ER --> RS : rejected(reason = "course full")
+  note right of ER : No Enrollment created.\nEnrollment count unchanged.
+  RS --> UI : rejection("course full")
+  UI --> Student : show message "course full"
+else not enrolled AND enrolledCount < capacity (R4)
+  ER -> EN ** : create(studentId, offeringId)
+  EN --> ER : enrollment
+  ER --> RS : created(enrollmentId)
+  RS --> UI : confirmation(enrollmentId, availablePlaces)
+  UI --> Student : show confirmation
+end
+deactivate ER
+@enduml

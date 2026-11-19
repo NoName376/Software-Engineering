@@ -1,0 +1,41 @@
+@startuml
+title Course Registration - Final Domain Class Diagram (R1-R5)
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class Student {
+  - studentId : String {id}
+  - name : String
+}
+class Course {
+  - courseCode : String {id}
+  - title : String
+}
+class CourseOffering {
+  - offeringId : String {id}
+  - semester : String
+  - capacity : int
+  + enrolledCount() : int
+  + availablePlaces() : int
+  + hasFreePlace() : boolean
+}
+class Enrollment {
+  - enrollmentId : String {id}
+  - enrolledOn : Date
+}
+
+Course "1" -- "0..*" CourseOffering : is scheduled as >
+Student "1" -- "0..*" Enrollment : makes >
+CourseOffering "1" -- "0..*" Enrollment : receives >
+
+note bottom of CourseOffering
+  **C1 (capacity, R2):** capacity > 0 and
+  count(Enrollment of this offering) <= capacity
+  availablePlaces() = capacity - enrolledCount()
+end note
+note bottom of Enrollment
+  **C2 (uniqueness, R3):** at most one Enrollment per
+  (student, offering) pair. Each Enrollment links
+  exactly one Student to exactly one CourseOffering.
+end note
+@enduml
