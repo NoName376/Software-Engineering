@@ -1,0 +1,49 @@
+# ~/smart-campus (p12-final = cc3784b)
+$ npx vitest run src/lib/contract
+ RUN  v2.1.9 ~/smart-campus
+ ✓ src/lib/contract/contract.test.ts (12 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  23:41:59
+   Duration  323ms (transform 54ms, setup 0ms, collect 56ms, tests 6ms, environment 0ms, prepare 52ms)
+exit code: 0
+
+$ npm run check
+> vite-react-typescript-starter@0.0.0 check
+> npm run lint && npm run typecheck && npm test && npm run build
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+ RUN  v2.1.9 ~/smart-campus
+ ✓ src/lib/explain/explain.test.ts (14 tests) 72ms
+ ✓ src/lib/booking.test.ts (17 tests) 5ms
+ ✓ src/lib/contract/contract.test.ts (12 tests) 6ms
+ ✓ src/lib/feedback.test.ts (7 tests) 27ms
+ ✓ src/lib/explain/review-validator.test.ts (7 tests) 6ms
+ ✓ src/lib/explain/reasons.test.ts (3 tests) 17ms
+ ✓ src/lib/explain/review-state.test.ts (2 tests) 3ms
+ ✓ tests/agents-md.test.ts (3 tests) 5ms
+ ✓ src/lib/current-time.test.ts (3 tests) 3ms
+ ✓ src/lib/stale-result.test.ts (3 tests) 2ms
+ Test Files  10 passed (10)
+      Tests  71 passed (71)
+   Start at  23:42:04
+   Duration  2.12s (transform 159ms, setup 0ms, collect 263ms, tests 146ms, environment 4ms, prepare 512ms)
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+vite v5.4.8 building for production...
+transforming...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+✓ 1587 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.71 kB │ gzip:  0.39 kB
+dist/assets/index-BpO5O1OY.css   17.17 kB │ gzip:  3.97 kB
+dist/assets/index-DMMoBna1.js   179.34 kB │ gzip: 55.97 kB
+✓ built in 2.23s
+exit code: 0

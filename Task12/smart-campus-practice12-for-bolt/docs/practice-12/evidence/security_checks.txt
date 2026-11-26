@@ -1,0 +1,57 @@
+### SCA – code-based (npm audit --omit=dev)
+
+ws  8.0.0 - 8.20.1
+Severity: high
+ws: Uninitialized memory disclosure - https://github.com/advisories/GHSA-58qx-3vcg-4xpx
+ws: Memory exhaustion DoS from tiny fragments and data chunks - https://github.com/advisories/GHSA-96hv-2xvq-fx4p
+fix available via `npm audit fix`
+node_modules/ws
+
+1 high severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+exit code: 0
+
+### SCA – code-based, full tree (npm audit, summary line)
+25 vulnerabilities (2 low, 7 moderate, 14 high, 2 critical)
+
+### SCA – low-code platform (npm audit --omit=dev in the Node-RED install)
+@sigstore/core  <=3.2.0
+Severity: moderate
+Severity: high
+Severity: moderate
+ip-address  <=10.7.3
+Severity: high
+Severity: moderate
+Severity: high
+Picomatch has a ReDoS vulnerability via extglob quantifiers - https://github.com/advisories/GHSA-c2c7-rcm5-vvqj
+Severity: moderate
+43 vulnerabilities (27 moderate, 16 high)
+
+### SAST-style source checks – code-based (grep)
+dangerouslySetInnerHTML: 0
+innerHTML/eval/new Function: 0
+fetch/XMLHttpRequest/WebSocket in src: 0
+secrets (api_key|secret|token|password) in src: 0
+.env files: 0
+built bundle contains 'supabase': 0
+
+### SAST-style flow checks – low-code (flows.json)
+node types: {'change': 13, 'debug': 1, 'inject': 1, 'switch': 8, 'tab': 1, 'ui-base': 1, 'ui-form': 1, 'ui-group': 3, 'ui-page': 1, 'ui-table': 1, 'ui-text': 3, 'ui-theme': 1}
+function nodes (custom JS): 0 | ui-template (custom HTML/Vue): 0
+http in / http request / exec / file nodes: 0
+credentials or secrets in flow: 0
+settings: uiHost=127.0.0.1, adminAuth=bcrypt, palette install disabled, functionExternalModules=false (data/settings.js)
+
+### DAST – safe manual runtime checks on localhost only
+$ ss -ltn | grep 1880
+/bin/bash: line 43: ss: command not found
+GET http://127.0.0.1:1880/ -> HTTP 200
+GET http://127.0.0.1:1880/flows -> HTTP 401
+GET http://127.0.0.1:1880/settings -> HTTP 401
+GET http://127.0.0.1:1880/context/flow/tab_room -> HTTP 401
+GET http://127.0.0.1:1880/dashboard/room -> HTTP 200
+Node-RED response headers:
+Code-based (vite preview) response headers:
+(no security headers set by vite preview)

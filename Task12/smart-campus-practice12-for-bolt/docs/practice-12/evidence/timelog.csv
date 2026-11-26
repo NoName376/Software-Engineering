@@ -1,0 +1,15 @@
+phase,track,event,time
+setup,lowcode,npm install node-red@4 @flowfuse/node-red-dashboard: "added 367 packages in 29s" (npm output),2026-11-26T23:29:08+05:00
+setup,lowcode,installed,2026-11-26T23:29:37+05:00
+baseline,code,start,2026-11-26T23:29:59+05:00
+baseline,code,end,2026-11-26T23:30:14+05:00
+implementation,code,start,2026-11-26T23:30:57+05:00
+implementation,code,end,2026-11-26T23:32:35+05:00
+implementation,lowcode,start,2026-11-26T23:33:16+05:00
+implementation,lowcode,end,2026-11-26T23:36:34+05:00
+testing,both,start,2026-11-26T23:38:23+05:00
+testing,both,end,2026-11-26T23:38:45+05:00
+security,both,start,2026-11-26T23:39:22+05:00
+security,both,end,2026-11-26T23:40:12+05:00
+relayout,lowcode,flow positions changed and Node-RED restarted (Started flows),2026-11-26T23:37:05+05:00
+note,both,all times are wall-clock times of the AI-assisted session (tool timestamps); they include generating files and running tools,

@@ -1,0 +1,22 @@
+== code: start field type is now text
+start    '<img src=x onerror=alert(1)>'           -> MISSING_START | Please enter a start time (HH:MM).   raw payload in DOM as markup: False
+duration '<img src=x onerror=alert(1)>'           -> INVALID_DURATION | Duration must be a whole number of minutes greater than 0.   raw payload in DOM as markup: False
+start    "11:00' OR '1'='1"                       -> MISSING_START | Please enter a start time (HH:MM).   raw payload in DOM as markup: False
+duration "11:00' OR '1'='1"                       -> INVALID_DURATION | Duration must be a whole number of minutes greater than 0.   raw payload in DOM as markup: False
+start    '{{7*7}}'                                -> MISSING_START | Please enter a start time (HH:MM).   raw payload in DOM as markup: False
+duration '{{7*7}}'                                -> INVALID_DURATION | Duration must be a whole number of minutes greater than 0.   raw payload in DOM as markup: False
+start    '11:00<script>alert(1)</script>'         -> MISSING_START | Please enter a start time (HH:MM).   raw payload in DOM as markup: False
+duration '11:00<script>alert(1)</script>'         -> INVALID_DURATION | Duration must be a whole number of minutes greater than 0.   raw payload in DOM as markup: False
+== lowcode: start field type is now text
+start    '<img src=x onerror=alert(1)>'           -> MISSING_START | Please enter a start time (HH:MM).   raw payload in DOM as markup: False
+duration '<img src=x onerror=alert(1)>'           -> INVALID_DURATION | Duration must be a whole number of minutes greater than 0.   raw payload in DOM as markup: False
+start    "11:00' OR '1'='1"                       -> MISSING_START | Please enter a start time (HH:MM).   raw payload in DOM as markup: False
+duration "11:00' OR '1'='1"                       -> INVALID_DURATION | Duration must be a whole number of minutes greater than 0.   raw payload in DOM as markup: False
+start    '{{7*7}}'                                -> MISSING_START | Please enter a start time (HH:MM).   raw payload in DOM as markup: False
+duration '{{7*7}}'                                -> INVALID_DURATION | Duration must be a whole number of minutes greater than 0.   raw payload in DOM as markup: False
+start    '11:00<script>alert(1)</script>'         -> MISSING_START | Please enter a start time (HH:MM).   raw payload in DOM as markup: False
+duration '11:00<script>alert(1)</script>'         -> INVALID_DURATION | Duration must be a whole number of minutes greater than 0.   raw payload in DOM as markup: False
+JavaScript dialogs opened (alert): 0
+
+== low-code: socket frame sent to Node-RED containing the payload: 1
+42["widget-action","ui_form",{"payload":{"start":"<img src=x onerror=alert(1)>","duration":60,"blocked":false},"_event":"submit"}]

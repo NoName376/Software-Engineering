@@ -1,0 +1,11 @@
+X1  PASS   + 60 min, blocked=false               expected Unavailable / MISSING_START    observed Unavailable / MISSING_START    Please enter a start time (HH:MM).
+X2  PASS  11:00 +  min, blocked=false            expected Unavailable / INVALID_DURATION observed Unavailable / INVALID_DURATION Duration must be a whole number of minutes greater than 0.
+X3  PASS  11:00 + 1.5 min, blocked=false         expected Unavailable / INVALID_DURATION observed Unavailable / INVALID_DURATION Duration must be a whole number of minutes greater than 0.
+X4  PASS  11:00 + -10 min, blocked=false         expected Unavailable / INVALID_DURATION observed Unavailable / INVALID_DURATION Duration must be a whole number of minutes greater than 0.
+X5  PASS  11:00 + 120 min, blocked=false         expected Available / OK                 observed Available / OK                 Available: Athena 101 is free 11:00–13:00.
+X6  PASS  08:00 + 30 min, blocked=false          expected Unavailable / START_IN_PAST    observed Unavailable / START_IN_PAST    Start time must be in the future (after 08:00).
+X7  PASS  23:30 + 60 min, blocked=false          expected Unavailable / ENDS_AFTER_MIDNIGHT observed Unavailable / ENDS_AFTER_MIDNIGHT The booking must end by 24:00.
+X8  PASS  09:30 + 60 min, blocked=true           expected Unavailable / ROOM_BLOCKED     observed Unavailable / ROOM_BLOCKED     Unavailable: Athena 101 is blocked.
+X9  PASS  13:00 + 60 min, blocked=false          expected Available / OK                 observed Available / OK                 Available: Athena 101 is free 13:00–14:00.
+T8  PASS  bookings before vs after T1–T7         expected unchanged                      observed unchanged                      "[{\"id\":\"b1\",\"start\":540,\"end\":630,\"label\":\"Lecture\"},{\"id\":\"b2\",\"start\":840,\"end\":900,\"label\":\"Seminar\"}]"
+lowcode: 10/10 passed
