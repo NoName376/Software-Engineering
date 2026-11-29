@@ -1,0 +1,981 @@
+[
+    {
+        "id": "tab_events",
+        "type": "tab",
+        "label": "Event registration (Assignment #06)",
+        "disabled": false,
+        "info": "Low-code implementation of docs/feature-contract.md. State: flow.events (in memory). Simulated now: flow.now."
+    },
+    {
+        "id": "ui_base",
+        "type": "ui-base",
+        "name": "Student Event Organizer",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "none",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "ui_theme",
+        "type": "ui-theme",
+        "name": "Events theme",
+        "colors": {
+            "surface": "#4f46e5",
+            "primary": "#4f46e5",
+            "bgPage": "#f1f5f9",
+            "groupBg": "#ffffff",
+            "groupOutline": "#e2e8f0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "16px",
+            "groupBorderRadius": "12px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "ui_page",
+        "type": "ui-page",
+        "name": "Student Event Organizer – Register",
+        "ui": "ui_base",
+        "path": "/events",
+        "icon": "calendar",
+        "layout": "grid",
+        "theme": "ui_theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "g_form",
+        "type": "ui-group",
+        "name": "Register",
+        "page": "ui_page",
+        "width": "5",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "g_events",
+        "type": "ui-group",
+        "name": "Events",
+        "page": "ui_page",
+        "width": "7",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "g_result",
+        "type": "ui-group",
+        "name": "Result",
+        "page": "ui_page",
+        "width": "5",
+        "height": "1",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "inject_start",
+        "type": "inject",
+        "z": "tab_events",
+        "x": 140,
+        "y": 60,
+        "name": "On deploy",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "wires": [
+            [
+                "load_data"
+            ]
+        ]
+    },
+    {
+        "id": "btn_reset",
+        "type": "ui-button",
+        "z": "tab_events",
+        "x": 140,
+        "y": 110,
+        "group": "g_form",
+        "name": "Reset demo data",
+        "label": "Reset demo data",
+        "order": 2,
+        "width": "0",
+        "height": "0",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "reset-btn",
+        "icon": "refresh",
+        "iconPosition": "left",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "reset",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "wires": [
+            [
+                "load_data"
+            ]
+        ]
+    },
+    {
+        "id": "load_data",
+        "type": "change",
+        "z": "tab_events",
+        "x": 400,
+        "y": 80,
+        "name": "Load fictional data (start / reset)",
+        "rules": [
+            {
+                "t": "set",
+                "p": "events",
+                "pt": "flow",
+                "to": "[{\"id\": \"E1\", \"title\": \"Intro to Git Workshop\", \"capacity\": 3, \"deadline\": \"2026-12-05T18:00\", \"status\": \"open\", \"registered\": []}, {\"id\": \"E2\", \"title\": \"Robotics Club Demo\", \"capacity\": 2, \"deadline\": \"2026-12-03T12:00\", \"status\": \"open\", \"registered\": [{\"studentId\": \"S2001\", \"name\": \"Demo Student\"}]}, {\"id\": \"E3\", \"title\": \"Career Talk\", \"capacity\": 50, \"deadline\": \"2026-12-10T17:00\", \"status\": \"cancelled\", \"registered\": []}, {\"id\": \"E4\", \"title\": \"Hackathon Info Session\", \"capacity\": 30, \"deadline\": \"2026-11-30T18:00\", \"status\": \"open\", \"registered\": []}]",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "now",
+                "pt": "flow",
+                "to": "2026-12-01T12:00",
+                "tot": "str"
+            }
+        ],
+        "wires": [
+            [
+                "refresh_table",
+                "reset_texts"
+            ]
+        ]
+    },
+    {
+        "id": "reset_texts",
+        "type": "change",
+        "z": "tab_events",
+        "x": 680,
+        "y": 120,
+        "name": "Result: \"Demo data was reset.\"",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"status\": \"–\", \"reasonCode\": \"–\", \"message\": \"Demo data was reset.\", \"seatsLeft\": \"–\"}",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "t_status",
+                "t_message",
+                "t_reason",
+                "t_seats"
+            ]
+        ]
+    },
+    {
+        "id": "ui_form",
+        "type": "ui-form",
+        "z": "tab_events",
+        "x": 140,
+        "y": 200,
+        "group": "g_form",
+        "name": "Registration form",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Student ID",
+                "key": "studentId",
+                "type": "text",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Name",
+                "key": "name",
+                "type": "text",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Event",
+                "key": "eventId",
+                "type": "dropdown",
+                "required": false,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "studentId": "",
+            "name": "",
+            "eventId": ""
+        },
+        "payload": "",
+        "submit": "Register",
+        "cancel": "Clear",
+        "resetOnSubmit": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [
+            {
+                "dropdown": "eventId",
+                "value": "E1",
+                "label": "E1 – Intro to Git Workshop"
+            },
+            {
+                "dropdown": "eventId",
+                "value": "E2",
+                "label": "E2 – Robotics Club Demo"
+            },
+            {
+                "dropdown": "eventId",
+                "value": "E3",
+                "label": "E3 – Career Talk"
+            },
+            {
+                "dropdown": "eventId",
+                "value": "E4",
+                "label": "E4 – Hackathon Info Session"
+            }
+        ],
+        "wires": [
+            [
+                "collect"
+            ]
+        ]
+    },
+    {
+        "id": "collect",
+        "type": "change",
+        "z": "tab_events",
+        "x": 380,
+        "y": 200,
+        "name": "Collect and trim inputs",
+        "rules": [
+            {
+                "t": "set",
+                "p": "studentId",
+                "pt": "msg",
+                "to": "$type(payload.studentId) = \"string\" ? $trim(payload.studentId) : \"\"",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "name",
+                "pt": "msg",
+                "to": "$type(payload.name) = \"string\" ? $trim(payload.name) : \"\"",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "eventId",
+                "pt": "msg",
+                "to": "$type(payload.eventId) = \"string\" ? $trim(payload.eventId) : \"\"",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "events",
+                "pt": "msg",
+                "to": "events",
+                "tot": "flow",
+                "dc": true
+            },
+            {
+                "t": "set",
+                "p": "now",
+                "pt": "msg",
+                "to": "now",
+                "tot": "flow"
+            },
+            {
+                "t": "set",
+                "p": "ev",
+                "pt": "msg",
+                "to": "events[id = $$.eventId]",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "sw_id"
+            ]
+        ]
+    },
+    {
+        "id": "sw_id",
+        "type": "switch",
+        "z": "tab_events",
+        "x": 620,
+        "y": 200,
+        "name": "AC1: ID = S + 4 digits?",
+        "property": "studentId",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "regex",
+                "v": "^S[0-9]{4}$",
+                "vt": "str",
+                "case": false
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "sw_name"
+            ],
+            [
+                "r_INVALID_STUDENT_ID"
+            ]
+        ]
+    },
+    {
+        "id": "sw_name",
+        "type": "switch",
+        "z": "tab_events",
+        "x": 860,
+        "y": 200,
+        "name": "AC1: name 2–40 letters?",
+        "property": "name",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "regex",
+                "v": "^[A-Za-zÀ-ÖØ-öø-ÿĀ-ſЀ-ӿ][A-Za-zÀ-ÖØ-öø-ÿĀ-ſЀ-ӿ '-]{1,39}$",
+                "vt": "str",
+                "case": false
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "sw_event"
+            ],
+            [
+                "r_INVALID_NAME"
+            ]
+        ]
+    },
+    {
+        "id": "sw_event",
+        "type": "switch",
+        "z": "tab_events",
+        "x": 140,
+        "y": 300,
+        "name": "AC5: event exists?",
+        "property": "ev",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "nnull"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "sw_cancel"
+            ],
+            [
+                "r_UNKNOWN_EVENT"
+            ]
+        ]
+    },
+    {
+        "id": "sw_cancel",
+        "type": "switch",
+        "z": "tab_events",
+        "x": 380,
+        "y": 300,
+        "name": "AC4: cancelled?",
+        "property": "ev.status",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "cancelled",
+                "vt": "str"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "r_EVENT_CANCELLED"
+            ],
+            [
+                "sw_deadline"
+            ]
+        ]
+    },
+    {
+        "id": "sw_deadline",
+        "type": "switch",
+        "z": "tab_events",
+        "x": 620,
+        "y": 300,
+        "name": "AC4: deadline passed?",
+        "property": "now >= ev.deadline",
+        "propertyType": "jsonata",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "r_REGISTRATION_CLOSED"
+            ],
+            [
+                "sw_dup"
+            ]
+        ]
+    },
+    {
+        "id": "sw_dup",
+        "type": "switch",
+        "z": "tab_events",
+        "x": 860,
+        "y": 300,
+        "name": "AC2: already registered?",
+        "property": "$count(ev.registered[studentId = $$.studentId]) > 0",
+        "propertyType": "jsonata",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "r_DUPLICATE"
+            ],
+            [
+                "sw_full"
+            ]
+        ]
+    },
+    {
+        "id": "sw_full",
+        "type": "switch",
+        "z": "tab_events",
+        "x": 140,
+        "y": 400,
+        "name": "AC3: no seats left?",
+        "property": "ev.capacity - $count(ev.registered) <= 0",
+        "propertyType": "jsonata",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "r_EVENT_FULL"
+            ],
+            [
+                "do_register"
+            ]
+        ]
+    },
+    {
+        "id": "do_register",
+        "type": "change",
+        "z": "tab_events",
+        "x": 400,
+        "y": 400,
+        "name": "Add registration (flow.events)",
+        "rules": [
+            {
+                "t": "set",
+                "p": "events",
+                "pt": "flow",
+                "to": "$map(events, function($e){ $e.id = $$.eventId ? $merge([$e, {\"registered\": $append($e.registered, [{\"studentId\": $$.studentId, \"name\": $$.name}])}]) : $e })",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "ev",
+                "pt": "msg",
+                "to": "$flowContext(\"events\")[id = $$.eventId]",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "r_REGISTERED"
+            ]
+        ]
+    },
+    {
+        "id": "r_REGISTERED",
+        "type": "change",
+        "z": "tab_events",
+        "x": 180,
+        "y": 500,
+        "name": "Result: REGISTERED",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"status\": \"REGISTERED\", \"reasonCode\": \"REGISTERED\", \"message\": \"Registered: \" & name & \" (\" & studentId & \") for \" & ev.title & \". Seats left: \" & $string(ev.capacity - $count(ev.registered)) & \".\", \"seatsLeft\": ($e := $$.ev; $exists($e) ? $e.capacity - $count($e.registered) : null)}",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_INVALID_STUDENT_ID",
+        "type": "change",
+        "z": "tab_events",
+        "x": 560,
+        "y": 500,
+        "name": "Result: INVALID_STUDENT_ID",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"status\": \"REJECTED\", \"reasonCode\": \"INVALID_STUDENT_ID\", \"message\": \"Student ID must be S followed by 4 digits, e.g. S1234.\", \"seatsLeft\": ($e := $$.ev; $exists($e) ? $e.capacity - $count($e.registered) : null)}",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_INVALID_NAME",
+        "type": "change",
+        "z": "tab_events",
+        "x": 180,
+        "y": 560,
+        "name": "Result: INVALID_NAME",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"status\": \"REJECTED\", \"reasonCode\": \"INVALID_NAME\", \"message\": \"Name must be 2–40 letters (spaces, - and ' allowed).\", \"seatsLeft\": ($e := $$.ev; $exists($e) ? $e.capacity - $count($e.registered) : null)}",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_UNKNOWN_EVENT",
+        "type": "change",
+        "z": "tab_events",
+        "x": 560,
+        "y": 560,
+        "name": "Result: UNKNOWN_EVENT",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"status\": \"REJECTED\", \"reasonCode\": \"UNKNOWN_EVENT\", \"message\": \"Please choose an event from the list.\", \"seatsLeft\": ($e := $$.ev; $exists($e) ? $e.capacity - $count($e.registered) : null)}",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_EVENT_CANCELLED",
+        "type": "change",
+        "z": "tab_events",
+        "x": 180,
+        "y": 620,
+        "name": "Result: EVENT_CANCELLED",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"status\": \"REJECTED\", \"reasonCode\": \"EVENT_CANCELLED\", \"message\": \"Registration failed: \" & ev.title & \" is cancelled.\", \"seatsLeft\": ($e := $$.ev; $exists($e) ? $e.capacity - $count($e.registered) : null)}",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_REGISTRATION_CLOSED",
+        "type": "change",
+        "z": "tab_events",
+        "x": 560,
+        "y": 620,
+        "name": "Result: REGISTRATION_CLOSED",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"status\": \"REJECTED\", \"reasonCode\": \"REGISTRATION_CLOSED\", \"message\": \"Registration failed: the deadline for \" & ev.title & \" has passed.\", \"seatsLeft\": ($e := $$.ev; $exists($e) ? $e.capacity - $count($e.registered) : null)}",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_DUPLICATE",
+        "type": "change",
+        "z": "tab_events",
+        "x": 180,
+        "y": 680,
+        "name": "Result: DUPLICATE",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"status\": \"REJECTED\", \"reasonCode\": \"DUPLICATE\", \"message\": studentId & \" is already registered for \" & ev.title & \".\", \"seatsLeft\": ($e := $$.ev; $exists($e) ? $e.capacity - $count($e.registered) : null)}",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_EVENT_FULL",
+        "type": "change",
+        "z": "tab_events",
+        "x": 560,
+        "y": 680,
+        "name": "Result: EVENT_FULL",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"status\": \"REJECTED\", \"reasonCode\": \"EVENT_FULL\", \"message\": \"Registration failed: \" & ev.title & \" is full.\", \"seatsLeft\": ($e := $$.ev; $exists($e) ? $e.capacity - $count($e.registered) : null)}",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "show",
+        "type": "change",
+        "z": "tab_events",
+        "x": 900,
+        "y": 520,
+        "name": "Format seats for display",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload.seatsLeft",
+                "pt": "msg",
+                "to": "payload.seatsLeft = null ? \"–\" : $string(payload.seatsLeft)",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "t_status",
+                "t_message",
+                "t_reason",
+                "t_seats",
+                "log",
+                "refresh_table"
+            ]
+        ]
+    },
+    {
+        "id": "t_status",
+        "type": "ui-text",
+        "z": "tab_events",
+        "x": 1180,
+        "y": 460,
+        "group": "g_result",
+        "order": 1,
+        "width": "0",
+        "height": "0",
+        "name": "Status",
+        "label": "Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#334155",
+        "wrapText": true,
+        "className": "result-status",
+        "value": "payload.status",
+        "valueType": "msg"
+    },
+    {
+        "id": "t_message",
+        "type": "ui-text",
+        "z": "tab_events",
+        "x": 1180,
+        "y": 510,
+        "group": "g_result",
+        "order": 2,
+        "width": "0",
+        "height": "0",
+        "name": "Message",
+        "label": "Message",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#334155",
+        "wrapText": true,
+        "className": "result-message",
+        "value": "payload.message",
+        "valueType": "msg"
+    },
+    {
+        "id": "t_reason",
+        "type": "ui-text",
+        "z": "tab_events",
+        "x": 1180,
+        "y": 560,
+        "group": "g_result",
+        "order": 3,
+        "width": "0",
+        "height": "0",
+        "name": "Reason code",
+        "label": "Reason code",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#334155",
+        "wrapText": true,
+        "className": "result-reasonCode",
+        "value": "payload.reasonCode",
+        "valueType": "msg"
+    },
+    {
+        "id": "t_seats",
+        "type": "ui-text",
+        "z": "tab_events",
+        "x": 1180,
+        "y": 610,
+        "group": "g_result",
+        "order": 4,
+        "width": "0",
+        "height": "0",
+        "name": "Seats left",
+        "label": "Seats left",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#334155",
+        "wrapText": true,
+        "className": "result-seatsLeft",
+        "value": "payload.seatsLeft",
+        "valueType": "msg"
+    },
+    {
+        "id": "log",
+        "type": "debug",
+        "z": "tab_events",
+        "x": 1180,
+        "y": 680,
+        "name": "Log decision (console)",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.reasonCode",
+        "statusType": "msg",
+        "wires": []
+    },
+    {
+        "id": "refresh_table",
+        "type": "change",
+        "z": "tab_events",
+        "x": 900,
+        "y": 80,
+        "name": "Events table rows",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "($now := $flowContext(\"now\"); $flowContext(\"events\").{\"ID\": id, \"Title\": title, \"Deadline\": $replace(deadline, \"T\", \" \"), \"Status\": status = \"cancelled\" ? \"cancelled\" : ($now >= deadline ? \"closed\" : \"open\"), \"Seats left\": $string(capacity - $count(registered)) & \" / \" & $string(capacity)})",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "ui_table"
+            ]
+        ]
+    },
+    {
+        "id": "ui_table",
+        "type": "ui-table",
+        "z": "tab_events",
+        "x": 1180,
+        "y": 80,
+        "group": "g_events",
+        "name": "Events table",
+        "label": "",
+        "order": 1,
+        "width": "0",
+        "height": "0",
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": false,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "events-table",
+        "wires": [
+            []
+        ]
+    }
+]

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Event Organizer</title>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Student Event Organizer</h1>
+      <p>Register for a campus event. Fictional data · simulated time <strong id="now"></strong></p>
+    </header>
+    <main class="grid">
+      <section class="card">
+        <h2>Register</h2>
+        <form id="reg-form" novalidate>
+          <label>Student ID <input name="studentId" id="studentId" autocomplete="off" placeholder="S1234" /></label>
+          <label>Name <input name="studentName" id="studentName" autocomplete="off" placeholder="First Last" /></label>
+          <label>Event <select name="eventId" id="eventId"></select></label>
+          <div class="actions">
+            <button type="submit" id="register-btn">Register</button>
+            <button type="button" id="reset-data" class="secondary">Reset demo data</button>
+          </div>
+        </form>
+        <div id="load-error" class="result error" role="alert" hidden></div>
+        <div id="result" class="result" aria-live="polite">Fill in the form and press Register.</div>
+      </section>
+      <section class="card">
+        <h2>Events</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Title</th><th>Deadline</th><th>Status</th><th>Seats left</th></tr></thead>
+          <tbody id="events-body"></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

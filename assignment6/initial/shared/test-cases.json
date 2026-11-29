@@ -1,0 +1,156 @@
+[
+  {
+    "id": "T01",
+    "purpose": "Normal registration",
+    "studentId": "S1001",
+    "name": "Aida Nur",
+    "eventId": "E1",
+    "expectedCode": "REGISTERED",
+    "expectedSeatsLeft": 2,
+    "expectedMessage": "Registered: Aida Nur (S1001) for Intro to Git Workshop. Seats left: 2.",
+    "resetBefore": true
+  },
+  {
+    "id": "T02",
+    "purpose": "Repeated operation: same student again",
+    "studentId": "S1001",
+    "name": "Aida Nur",
+    "eventId": "E1",
+    "expectedCode": "DUPLICATE",
+    "expectedSeatsLeft": 2,
+    "expectedMessage": "S1001 is already registered for Intro to Git Workshop.",
+    "resetBefore": false
+  },
+  {
+    "id": "T03",
+    "purpose": "Normal registration",
+    "studentId": "S1002",
+    "name": "Daniyar Sadykov",
+    "eventId": "E1",
+    "expectedCode": "REGISTERED",
+    "expectedSeatsLeft": 1,
+    "expectedMessage": "Registered: Daniyar Sadykov (S1002) for Intro to Git Workshop. Seats left: 1.",
+    "resetBefore": false
+  },
+  {
+    "id": "T04",
+    "purpose": "Boundary: last seat (capacity 3)",
+    "studentId": "S1003",
+    "name": "Mira Ivanova",
+    "eventId": "E1",
+    "expectedCode": "REGISTERED",
+    "expectedSeatsLeft": 0,
+    "expectedMessage": "Registered: Mira Ivanova (S1003) for Intro to Git Workshop. Seats left: 0.",
+    "resetBefore": false
+  },
+  {
+    "id": "T05",
+    "purpose": "Boundary: one more than capacity",
+    "studentId": "S1004",
+    "name": "Tomas Berg",
+    "eventId": "E1",
+    "expectedCode": "EVENT_FULL",
+    "expectedSeatsLeft": 0,
+    "expectedMessage": "Registration failed: Intro to Git Workshop is full.",
+    "resetBefore": false
+  },
+  {
+    "id": "T06",
+    "purpose": "Invalid input: student ID without S",
+    "studentId": "1005",
+    "name": "Lena Park",
+    "eventId": "E1",
+    "expectedCode": "INVALID_STUDENT_ID",
+    "expectedSeatsLeft": 0,
+    "expectedMessage": "Student ID must be S followed by 4 digits, e.g. S1234.",
+    "resetBefore": false
+  },
+  {
+    "id": "T07",
+    "purpose": "Invalid input: empty name",
+    "studentId": "S1006",
+    "name": "",
+    "eventId": "E2",
+    "expectedCode": "INVALID_NAME",
+    "expectedSeatsLeft": 1,
+    "expectedMessage": "Name must be 2–40 letters (spaces, - and ' allowed).",
+    "resetBefore": false
+  },
+  {
+    "id": "T08",
+    "purpose": "Boundary: 41-character name",
+    "studentId": "S1007",
+    "name": "Aigerim Nurlanovna Abdikarimova-Sultanbek",
+    "eventId": "E2",
+    "expectedCode": "INVALID_NAME",
+    "expectedSeatsLeft": 1,
+    "expectedMessage": "Name must be 2–40 letters (spaces, - and ' allowed).",
+    "resetBefore": false
+  },
+  {
+    "id": "T09",
+    "purpose": "Boundary: 40-character name, last seat of E2",
+    "studentId": "S1008",
+    "name": "Aigerim Nurlanovna Abdikarimova-Sultanbe",
+    "eventId": "E2",
+    "expectedCode": "REGISTERED",
+    "expectedSeatsLeft": 0,
+    "expectedMessage": "Registered: Aigerim Nurlanovna Abdikarimova-Sultanbe (S1008) for Robotics Club Demo. Seats left: 0.",
+    "resetBefore": false
+  },
+  {
+    "id": "T10",
+    "purpose": "Error feedback: deadline passed",
+    "studentId": "S1009",
+    "name": "Ali Khan",
+    "eventId": "E4",
+    "expectedCode": "REGISTRATION_CLOSED",
+    "expectedSeatsLeft": 30,
+    "expectedMessage": "Registration failed: the deadline for Hackathon Info Session has passed.",
+    "resetBefore": false
+  },
+  {
+    "id": "T11",
+    "purpose": "Error feedback: event cancelled",
+    "studentId": "S1010",
+    "name": "Ali Khan",
+    "eventId": "E3",
+    "expectedCode": "EVENT_CANCELLED",
+    "expectedSeatsLeft": 50,
+    "expectedMessage": "Registration failed: Career Talk is cancelled.",
+    "resetBefore": false
+  },
+  {
+    "id": "T12",
+    "purpose": "Failure handling: no event selected",
+    "studentId": "S1011",
+    "name": "Ali Khan",
+    "eventId": "",
+    "expectedCode": "UNKNOWN_EVENT",
+    "expectedSeatsLeft": null,
+    "expectedMessage": "Please choose an event from the list.",
+    "resetBefore": false
+  },
+  {
+    "id": "T13",
+    "purpose": "Invalid input: script in name (XSS)",
+    "studentId": "S1012",
+    "name": "<script>alert(1)</script>",
+    "eventId": "E1",
+    "expectedCode": "INVALID_NAME",
+    "expectedSeatsLeft": 0,
+    "expectedMessage": "Name must be 2–40 letters (spaces, - and ' allowed).",
+    "resetBefore": false
+  },
+  {
+    "id": "T14",
+    "purpose": "Repeated operation after Reset demo data",
+    "studentId": "S1001",
+    "name": "Aida Nur",
+    "eventId": "E1",
+    "expectedCode": "REGISTERED",
+    "expectedSeatsLeft": 2,
+    "expectedMessage": "Registered: Aida Nur (S1001) for Intro to Git Workshop. Seats left: 2.",
+    "resetBefore": true
+  }
+]

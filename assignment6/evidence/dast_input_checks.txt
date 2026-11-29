@@ -1,0 +1,22 @@
+== code
+studentId '<img src=x onerror=alert(1)>'         -> INVALID_STUDENT_ID | Student ID must be S followed by 4 digits, e.g. S1234.   markup in DOM: False
+studentId "Robert'); DROP TABLE students;--"     -> INVALID_STUDENT_ID | Student ID must be S followed by 4 digits, e.g. S1234.   markup in DOM: False
+studentId '{{7*7}} ${7*7}'                       -> INVALID_STUDENT_ID | Student ID must be S followed by 4 digits, e.g. S1234.   markup in DOM: False
+studentId 'S1001<script>alert(1)</script>'       -> INVALID_STUDENT_ID | Student ID must be S followed by 4 digits, e.g. S1234.   markup in DOM: False
+name      '<img src=x onerror=alert(1)>'         -> INVALID_NAME | Name must be 2–40 letters (spaces, - and ' allowed).   markup in DOM: False
+name      "Robert'); DROP TABLE students;--"     -> INVALID_NAME | Name must be 2–40 letters (spaces, - and ' allowed).   markup in DOM: False
+name      '{{7*7}} ${7*7}'                       -> INVALID_NAME | Name must be 2–40 letters (spaces, - and ' allowed).   markup in DOM: False
+name      'S1001<script>alert(1)</script>'       -> INVALID_NAME | Name must be 2–40 letters (spaces, - and ' allowed).   markup in DOM: False
+eventId   tampered option "E9'><img ...>"         -> UNKNOWN_EVENT | Please choose an event from the list.
+CSP: injected inline script executed: False
+== lowcode
+studentId '<img src=x onerror=alert(1)>'         -> INVALID_STUDENT_ID | Student ID must be S followed by 4 digits, e.g. S1234.   markup in DOM: False
+studentId "Robert'); DROP TABLE students;--"     -> INVALID_STUDENT_ID | Student ID must be S followed by 4 digits, e.g. S1234.   markup in DOM: False
+studentId '{{7*7}} ${7*7}'                       -> INVALID_STUDENT_ID | Student ID must be S followed by 4 digits, e.g. S1234.   markup in DOM: False
+studentId 'S1001<script>alert(1)</script>'       -> INVALID_STUDENT_ID | Student ID must be S followed by 4 digits, e.g. S1234.   markup in DOM: False
+name      '<img src=x onerror=alert(1)>'         -> INVALID_NAME | Name must be 2–40 letters (spaces, - and ' allowed).   markup in DOM: False
+name      "Robert'); DROP TABLE students;--"     -> INVALID_NAME | Name must be 2–40 letters (spaces, - and ' allowed).   markup in DOM: False
+name      '{{7*7}} ${7*7}'                       -> INVALID_NAME | Name must be 2–40 letters (spaces, - and ' allowed).   markup in DOM: False
+name      'S1001<script>alert(1)</script>'       -> INVALID_NAME | Name must be 2–40 letters (spaces, - and ' allowed).   markup in DOM: False
+JavaScript dialogs opened (alert): 0
+CSP violation reports in console: 1

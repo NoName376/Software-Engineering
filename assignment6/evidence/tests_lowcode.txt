@@ -1,0 +1,15 @@
+T01  PASS  expected REGISTERED, seats 2          observed REGISTERED, seats 2          Registered: Aida Nur (S1001) for Intro to Git Workshop. Seats left: 2.
+T02  PASS  expected DUPLICATE, seats 2           observed DUPLICATE, seats 2           S1001 is already registered for Intro to Git Workshop.
+T03  PASS  expected REGISTERED, seats 1          observed REGISTERED, seats 1          Registered: Daniyar Sadykov (S1002) for Intro to Git Workshop. Seats left: 1.
+T04  PASS  expected REGISTERED, seats 0          observed REGISTERED, seats 0          Registered: Mira Ivanova (S1003) for Intro to Git Workshop. Seats left: 0.
+T05  PASS  expected EVENT_FULL, seats 0          observed EVENT_FULL, seats 0          Registration failed: Intro to Git Workshop is full.
+T06  PASS  expected INVALID_STUDENT_ID, seats 0  observed INVALID_STUDENT_ID, seats 0  Student ID must be S followed by 4 digits, e.g. S1234.
+T07  PASS  expected INVALID_NAME, seats 1        observed INVALID_NAME, seats 1        Name must be 2–40 letters (spaces, - and ' allowed).
+T08  PASS  expected INVALID_NAME, seats 1        observed INVALID_NAME, seats 1        Name must be 2–40 letters (spaces, - and ' allowed).
+T09  PASS  expected REGISTERED, seats 0          observed REGISTERED, seats 0          Registered: Aigerim Nurlanovna Abdikarimova-Sultanbe (S1008) for Robotics Club Demo. Seats left: 0.
+T10  PASS  expected REGISTRATION_CLOSED, seats 30 observed REGISTRATION_CLOSED, seats 30 Registration failed: the deadline for Hackathon Info Session has passed.
+T11  PASS  expected EVENT_CANCELLED, seats 50    observed EVENT_CANCELLED, seats 50    Registration failed: Career Talk is cancelled.
+T12  PASS  expected UNKNOWN_EVENT, seats –       observed UNKNOWN_EVENT, seats –       Please choose an event from the list.
+T13  PASS  expected INVALID_NAME, seats 0        observed INVALID_NAME, seats 0        Name must be 2–40 letters (spaces, - and ' allowed).
+T14  PASS  expected REGISTERED, seats 2          observed REGISTERED, seats 2          Registered: Aida Nur (S1001) for Intro to Git Workshop. Seats left: 2.
+lowcode: 14/14 passed

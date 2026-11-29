@@ -1,0 +1,2 @@
+code-based (a6-final): E1 seats after T01 = 2 / 3; after Reset = 3 / 3; result = 'Demo data was reset.'; page errors = []
+low-code: E1 seats after T01 = 2 / 3; after Reset = 3 / 3; message = 'Demo data was reset.'

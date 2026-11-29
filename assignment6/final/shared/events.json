@@ -1,0 +1,42 @@
+{
+  "now": "2026-12-01T12:00",
+  "events": [
+    {
+      "id": "E1",
+      "title": "Intro to Git Workshop",
+      "capacity": 3,
+      "deadline": "2026-12-05T18:00",
+      "status": "open",
+      "registered": []
+    },
+    {
+      "id": "E2",
+      "title": "Robotics Club Demo",
+      "capacity": 2,
+      "deadline": "2026-12-03T12:00",
+      "status": "open",
+      "registered": [
+        {
+          "studentId": "S2001",
+          "name": "Demo Student"
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Career Talk",
+      "capacity": 50,
+      "deadline": "2026-12-10T17:00",
+      "status": "cancelled",
+      "registered": []
+    },
+    {
+      "id": "E4",
+      "title": "Hackathon Info Session",
+      "capacity": 30,
+      "deadline": "2026-11-30T18:00",
+      "status": "open",
+      "registered": []
+    }
+  ]
+}

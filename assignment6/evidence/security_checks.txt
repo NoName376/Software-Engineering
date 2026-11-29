@@ -1,0 +1,37 @@
+### SAST – ESLint (typescript-eslint strict + eslint-plugin-security + bans on HTML sinks, eval, inline handlers)
+eslint: 0 problems
+exit code: 0
+
+### SAST – source grep (src/)
+innerHTML: 0
+outerHTML: 0
+insertAdjacentHTML: 0
+eval(: 0
+new Function: 0
+document.write: 0
+fetch(: 0
+localStorage: 0
+textContent writes in view.ts: 2
+CSP in dist/index.html: 1
+
+### SAST – low-code flow scan (flows.json)
+node types: {'change': 14, 'debug': 1, 'inject': 1, 'switch': 7, 'tab': 1, 'ui-base': 1, 'ui-button': 1, 'ui-form': 1, 'ui-group': 3, 'ui-page': 1, 'ui-table': 1, 'ui-text': 4, 'ui-theme': 1}
+function: 0 | ui-template: 0 | http in/request, exec, file: 0
+JSONata expressions: 20
+
+### SCA – code-based
+npm audit --omit=dev (shipped code): found 0 vulnerabilities
+npm audit (dev tools): 12 vulnerabilities (9 moderate, 1 high, 2 critical)  [after happy-dom 15.11.7 -> 21.0.4; with 15.11.7: 13 (9 moderate, 1 high, 3 critical)]
+
+### SCA – low-code platform
+npm audit --omit=dev: 43 vulnerabilities (27 moderate, 16 high)
+
+### DAST – safe runtime checks, localhost only
+Node-RED listening socket: 0100007F:0758 (0100007F = 127.0.0.1)
+GET http://127.0.0.1:1880/ -> HTTP 200
+GET http://127.0.0.1:1880/flows -> HTTP 401
+GET http://127.0.0.1:1880/settings -> HTTP 401
+GET http://127.0.0.1:1880/context/flow/tab_events -> HTTP 401
+GET http://127.0.0.1:1880/dashboard/events -> HTTP 200
+Node-RED dashboard headers: Access-Control-Allow-Origin: * 
+Code-based (vite preview) headers: Access-Control-Allow-Origin: *  (CSP is a <meta> tag in dist/index.html)

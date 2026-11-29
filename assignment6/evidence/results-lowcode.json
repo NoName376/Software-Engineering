@@ -1,0 +1,128 @@
+[
+  {
+    "id": "T01",
+    "purpose": "Normal registration",
+    "expected": "REGISTERED, seats 2",
+    "observed": "REGISTERED, seats 2",
+    "message": "Registered: Aida Nur (S1001) for Intro to Git Workshop. Seats left: 2.",
+    "pass": true,
+    "ms": 1323
+  },
+  {
+    "id": "T02",
+    "purpose": "Repeated operation: same student again",
+    "expected": "DUPLICATE, seats 2",
+    "observed": "DUPLICATE, seats 2",
+    "message": "S1001 is already registered for Intro to Git Workshop.",
+    "pass": true,
+    "ms": 950
+  },
+  {
+    "id": "T03",
+    "purpose": "Normal registration",
+    "expected": "REGISTERED, seats 1",
+    "observed": "REGISTERED, seats 1",
+    "message": "Registered: Daniyar Sadykov (S1002) for Intro to Git Workshop. Seats left: 1.",
+    "pass": true,
+    "ms": 930
+  },
+  {
+    "id": "T04",
+    "purpose": "Boundary: last seat (capacity 3)",
+    "expected": "REGISTERED, seats 0",
+    "observed": "REGISTERED, seats 0",
+    "message": "Registered: Mira Ivanova (S1003) for Intro to Git Workshop. Seats left: 0.",
+    "pass": true,
+    "ms": 936
+  },
+  {
+    "id": "T05",
+    "purpose": "Boundary: one more than capacity",
+    "expected": "EVENT_FULL, seats 0",
+    "observed": "EVENT_FULL, seats 0",
+    "message": "Registration failed: Intro to Git Workshop is full.",
+    "pass": true,
+    "ms": 930
+  },
+  {
+    "id": "T06",
+    "purpose": "Invalid input: student ID without S",
+    "expected": "INVALID_STUDENT_ID, seats 0",
+    "observed": "INVALID_STUDENT_ID, seats 0",
+    "message": "Student ID must be S followed by 4 digits, e.g. S1234.",
+    "pass": true,
+    "ms": 902
+  },
+  {
+    "id": "T07",
+    "purpose": "Invalid input: empty name",
+    "expected": "INVALID_NAME, seats 1",
+    "observed": "INVALID_NAME, seats 1",
+    "message": "Name must be 2–40 letters (spaces, - and ' allowed).",
+    "pass": true,
+    "ms": 779
+  },
+  {
+    "id": "T08",
+    "purpose": "Boundary: 41-character name",
+    "expected": "INVALID_NAME, seats 1",
+    "observed": "INVALID_NAME, seats 1",
+    "message": "Name must be 2–40 letters (spaces, - and ' allowed).",
+    "pass": true,
+    "ms": 918
+  },
+  {
+    "id": "T09",
+    "purpose": "Boundary: 40-character name, last seat of E2",
+    "expected": "REGISTERED, seats 0",
+    "observed": "REGISTERED, seats 0",
+    "message": "Registered: Aigerim Nurlanovna Abdikarimova-Sultanbe (S1008) for Robotics Club Demo. Seats left: 0.",
+    "pass": true,
+    "ms": 900
+  },
+  {
+    "id": "T10",
+    "purpose": "Error feedback: deadline passed",
+    "expected": "REGISTRATION_CLOSED, seats 30",
+    "observed": "REGISTRATION_CLOSED, seats 30",
+    "message": "Registration failed: the deadline for Hackathon Info Session has passed.",
+    "pass": true,
+    "ms": 918
+  },
+  {
+    "id": "T11",
+    "purpose": "Error feedback: event cancelled",
+    "expected": "EVENT_CANCELLED, seats 50",
+    "observed": "EVENT_CANCELLED, seats 50",
+    "message": "Registration failed: Career Talk is cancelled.",
+    "pass": true,
+    "ms": 897
+  },
+  {
+    "id": "T12",
+    "purpose": "Failure handling: no event selected",
+    "expected": "UNKNOWN_EVENT, seats –",
+    "observed": "UNKNOWN_EVENT, seats –",
+    "message": "Please choose an event from the list.",
+    "pass": true,
+    "ms": 452
+  },
+  {
+    "id": "T13",
+    "purpose": "Invalid input: script in name (XSS)",
+    "expected": "INVALID_NAME, seats 0",
+    "observed": "INVALID_NAME, seats 0",
+    "message": "Name must be 2–40 letters (spaces, - and ' allowed).",
+    "pass": true,
+    "ms": 900
+  },
+  {
+    "id": "T14",
+    "purpose": "Repeated operation after Reset demo data",
+    "expected": "REGISTERED, seats 2",
+    "observed": "REGISTERED, seats 2",
+    "message": "Registered: Aida Nur (S1001) for Intro to Git Workshop. Seats left: 2.",
+    "pass": true,
+    "ms": 1329
+  }
+]

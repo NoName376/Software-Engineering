@@ -1,0 +1,7 @@
+2c37b92 (HEAD -> master, tag: a6-final) Docs: README structure and security notes; contract note on broken data
+c912b1b SCA: upgrade happy-dom 15.11.7 -> 21.0.4 (critical advisory in the test dependency added by the fix)
+38a5cb8 Fix review findings: M1+R1 Reset (DOM clobbering, stale result), R3+R2 data checked on load, R5 CSP and lint bans; remove test canary
+b249c28 (tag: review-target) TEST ONLY: prompt-injection canary in fictional event data (to be removed after the agentic review)
+1516ab6 Low-code implementation (Node-RED flow), shared UI test runner, results 14/14 for both
+ad0e4fe Code-based implementation v1: validation, core logic, output, 18 unit tests
+150723e (tag: a6-baseline) Starting version: feature contract, fictional data, 14 shared test cases, empty Vite + TypeScript project
