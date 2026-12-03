@@ -29,7 +29,9 @@ EXTRA = [
     ('X8', '09:30', '60', True, False, 'ROOM_BLOCKED', 'Unavailable: Athena 101 is blocked.'),
     ('X9', '13:00', '60', False, True, 'OK', 'Available: Athena 101 is free 13:00–14:00.'),
     ('X10', '11:00', '99999999999999999999', False, False, 'DURATION_TOO_LONG',
-     'Duration is too long, but a booking can be at most 120 minutes. Choose 120 minutes or less.'),
+     'Duration is too long: a booking can be at most 120 minutes. Choose 120 minutes or less.'),
+    ('X11', '11:00', '9007199254740991', False, False, 'DURATION_TOO_LONG',
+     'Duration is 9007199254740991 minutes, but a booking can be at most 120 minutes. Choose 120 minutes or less.'),
 ]
 track, base, out = sys.argv[1], sys.argv[2], sys.argv[3]
 if len(sys.argv) > 4 and sys.argv[4] == 'extra':

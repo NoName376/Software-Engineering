@@ -34,7 +34,7 @@ Dependencies point in one direction only: `components` -> `hooks` -> `lib/bookin
 - `src/lib/contract/validation.ts` – input validation (AC1, AC2, AC6); reads no booking data.
 - `src/lib/contract/decide.ts` – validation -> existing rule engine -> message (AC3–AC5).
 - `src/lib/contract/contract.test.ts` – shared tests T1–T8 and C01–C04.
-- `src/lib/contract/duration-feedback.test.ts` – Practice #13 regression tests D01–D09 for the duration limit (Issues #1, #2).
+- `src/lib/contract/duration-feedback.test.ts` – Practice #13 regression tests D01–D10 for the duration limit (Issues #1, #2).
 - `src/lib/data.ts` – fictional `SAMPLE_ROOMS` and `SAMPLE_BOOKINGS`.
 - `src/lib/types.ts` – shared types, including `ReasonCode`.
 - `src/lib/explain/reasons.ts` – single catalog of reason codes: student summary and model meaning.

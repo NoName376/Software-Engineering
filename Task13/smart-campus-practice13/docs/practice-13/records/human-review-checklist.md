@@ -1,3 +1,5 @@
+> Used as the checklist for review 2 (review-2-pr-3.md): no teammate was available, so the instructor allowed an AI reviewer.
+
 # Human code review – PR #3 (for the teammate)
 
 Reviewer: ______________________ (ID ____________)   Date: __________

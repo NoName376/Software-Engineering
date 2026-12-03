@@ -107,7 +107,7 @@ MESSAGES = {
     'ROOM_BLOCKED': (False, '"Unavailable: Athena 101 is blocked."'),
     'MISSING_START': (False, '"Please enter a start time (HH:MM)."'),
     'INVALID_DURATION': (False, '"Duration must be a whole number of minutes greater than 0."'),
-    'DURATION_TOO_LONG': (False, '"Duration is " & (dur <= 9007199254740991 ? $string(dur) & " minutes" : "too long") & ", but a booking can be at most 120 minutes. Choose 120 minutes or less."'),
+    'DURATION_TOO_LONG': (False, '(dur <= 9007199254740991 ? "Duration is " & $string(dur) & " minutes, but" : "Duration is too long:") & " a booking can be at most 120 minutes. Choose 120 minutes or less."'),
     'START_IN_PAST': (False, '"Start time must be in the future (after 08:00)."'),
     'ENDS_AFTER_MIDNIGHT': (False, '"The booking must end by 24:00."'),
 }

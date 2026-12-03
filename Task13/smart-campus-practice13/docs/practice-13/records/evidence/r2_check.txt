@@ -1,0 +1,19 @@
+# ~/project (clean clone of fix/duration-feedback (review 2, round 2))
+$ git log --oneline -1
+51d29aa fix: address review 2 (R1 wording, R2 boundary test, R3 test order) (#1, #2)
+exit code: 0
+
+$ npm ci 2>&1 | grep -E '^added'
+added 319 packages, and audited 320 packages in 4s
+exit code: 0
+
+$ npm run check 2>&1 | grep -E 'Test Files|Tests |✓ built|error'
+ Test Files  11 passed (11)
+      Tests  81 passed (81)
+✓ built in 3.01s
+exit code: 0
+
+$ node ../tools/jsonata_probe.js lowcode-node-red/flows.json 121 9007199254740992   # low-code text
+"121" -> Duration is 121 minutes, but a booking can be at most 120 minutes. Choose 120 minutes or less.
+"9007199254740992" -> Duration is too long: a booking can be at most 120 minutes. Choose 120 minutes or less.
+exit code: 0

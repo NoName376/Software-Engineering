@@ -1,0 +1,29 @@
+# ~/project (merge of PR #3 after approval)
+$ git switch -q main && git merge --no-ff fix/duration-feedback -m 'Merge pull request #3 from fix/duration-feedback
+
+Clearer feedback for a duration over 120 minutes.
+Fixes #1, closes #2. Approved in review 2 (round 2) at 51d29aa.' 2>&1 | tail -1
+ create mode 100644 src/lib/contract/duration-feedback.test.ts
+exit code: 0
+
+$ git push origin main 2>&1 | grep -E 'accepted|->|error'
+remote: main: merge of approved head 51d29aa (APPROVE PR #3 by reviewer (review-2-pr-3.md, round 2), 2026-12-03) accepted        
+   47d8728..4ed977d  main -> main
+exit code: 0
+
+$ git tag p13-final && git push -q origin p13-final && git log --oneline --graph -8
+*   4ed977d Merge pull request #3 from fix/duration-feedback
+|\  
+| * 51d29aa fix: address review 2 (R1 wording, R2 boundary test, R3 test order) (#1, #2)
+| * df7f55f fix: address review findings S3 and T4 (#1, #2)
+| * 0c73c8e fix(e2e, low-code): keep the shared T5 message the same in both versions (#1)
+| * 3bbc068 fix(validation): clearer message for a duration over 120 minutes (#1)
+| * a792593 test: regression tests for a 121-minute request (#2)
+|/  
+* 47d8728 Baseline: Smart Campus Room Availability Checker (final Practice #12 code, p12-final cc3784b)
+exit code: 0
+
+$ npm run check 2>&1 | grep -E 'Tests |✓ built'
+      Tests  81 passed (81)
+✓ built in 2.05s
+exit code: 0

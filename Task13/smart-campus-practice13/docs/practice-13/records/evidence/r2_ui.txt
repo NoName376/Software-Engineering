@@ -1,0 +1,22 @@
+# ~/project (fix/duration-feedback 51d29aa – UI tests after review 2)
+$ python3 e2e/run_shared_tests.py code http://localhost:4173 ../e2e_r2_code | grep -E '^T5 |passed' | cut -c1-120
+T5  PASS  11:00 + 121 min, blocked=false         expected Unavailable / DURATION_TOO_LONG observed Unavailable / DURATIO
+code: 8/8 passed
+exit code: 0
+
+$ python3 e2e/run_shared_tests.py code http://localhost:4173 ../e2e_r2_code_x extra | grep -E '^(X10|X11) |passed' | cut -c1-120
+X10  PASS  11:00 + 99999999999999999999 min, blocked=false expected Unavailable / DURATION_TOO_LONG observed Unavailable
+X11  PASS  11:00 + 9007199254740991 min, blocked=false expected Unavailable / DURATION_TOO_LONG observed Unavailable / D
+code: 12/12 passed
+exit code: 0
+
+$ python3 e2e/run_shared_tests.py lowcode http://127.0.0.1:1880 ../e2e_r2_lc | grep -E '^T5 |passed' | cut -c1-120
+T5  PASS  11:00 + 121 min, blocked=false         expected Unavailable / DURATION_TOO_LONG observed Unavailable / DURATIO
+lowcode: 8/8 passed
+exit code: 0
+
+$ python3 e2e/run_shared_tests.py lowcode http://127.0.0.1:1880 ../e2e_r2_lc_x extra | grep -E '^(X10|X11) |passed' | cut -c1-120
+X10  PASS  11:00 + 99999999999999999999 min, blocked=false expected Unavailable / DURATION_TOO_LONG observed Unavailable
+X11  PASS  11:00 + 9007199254740991 min, blocked=false expected Unavailable / DURATION_TOO_LONG observed Unavailable / D
+lowcode: 12/12 passed
+exit code: 0

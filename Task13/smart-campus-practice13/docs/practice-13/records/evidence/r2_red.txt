@@ -1,0 +1,14 @@
+# ~/project (review 2 changes: new tests with the old validation.ts from df7f55f)
+$ npx vitest run src/lib/contract/duration-feedback.test.ts
+ ✓ D01: 121 minutes is rejected with a message that names the entered value, the limit and the fix
+ ✓ D02: 120 minutes (the limit) is still available
+ ✓ D03: 0 minutes is still INVALID_DURATION with the old message
+ ✓ D04: overlap is unchanged (09:30 + 60)
+ ✓ D05: blocked room is unchanged (11:00 + 60, blocked)
+ ✓ D06: adjacent intervals are still available (10:30 + 30, 13:00 + 60)
+ ✓ D07: a duration over the limit is reported even when the room is blocked (validation first)
+ ✓ D08: the fictional bookings are identical before and after all checks
+ × D09: very large values are not shown in a wrong or exponential form (review finding S3)
+ × D10: the MAX_SAFE_INTEGER boundary – the largest exact value is shown, the next one is not (re
+      Tests  2 failed | 8 passed (10)
+exit code: 1

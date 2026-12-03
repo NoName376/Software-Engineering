@@ -737,7 +737,7 @@
                 "t": "set",
                 "p": "payload",
                 "pt": "msg",
-                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": false, \"reasonCode\": \"DURATION_TOO_LONG\", \"message\": \"Duration is \" & (dur <= 9007199254740991 ? $string(dur) & \" minutes\" : \"too long\") & \", but a booking can be at most 120 minutes. Choose 120 minutes or less.\"})",
+                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": false, \"reasonCode\": \"DURATION_TOO_LONG\", \"message\": (dur <= 9007199254740991 ? \"Duration is \" & $string(dur) & \" minutes, but\" : \"Duration is too long:\") & \" a booking can be at most 120 minutes. Choose 120 minutes or less.\"})",
                 "tot": "jsonata"
             }
         ],
