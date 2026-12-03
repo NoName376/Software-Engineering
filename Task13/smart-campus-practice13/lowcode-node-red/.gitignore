@@ -1,0 +1,5 @@
+.admin_password
+node-red.log
+node_modules
+.config.*.json
+.flows*.backup

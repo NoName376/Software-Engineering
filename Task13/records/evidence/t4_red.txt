@@ -1,0 +1,16 @@
+# ~/project (fix/duration-feedback, commit a792593: test only, before the fix)
+$ npx vitest run src/lib/contract/duration-feedback.test.ts --reporter=verbose
+ × D01: 121 minutes is rejected with a message that names the entered value, the limit and the fix
+ ✓ D02: 120 minutes (the limit) is still available
+ ✓ D03: 0 minutes is still INVALID_DURATION with the old message
+ ✓ D04: overlap is unchanged (09:30 + 60)
+ ✓ D05: blocked room is unchanged (11:00 + 60, blocked)
+ ✓ D06: adjacent intervals are still available (10:30 + 30, 13:00 + 60)
+ ✓ D07: a duration over the limit is reported even when the room is blocked (validation first)
+ ✓ D08: the fictional bookings are identical before and after all checks
+- Expected
++ Received
+-   "message": "Duration is 121 minutes, but a booking can be at most 120 minutes. Choose 120 minutes or less.",
++   "message": "Duration must be at most 120 minutes.",
+      Tests  1 failed | 7 passed (8)
+exit code: 1

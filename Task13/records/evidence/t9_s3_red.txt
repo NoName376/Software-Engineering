@@ -1,0 +1,7 @@
+# ~/project (review fix S3: new test D09 with the old validation.ts)
+$ npx vitest run src/lib/contract/duration-feedback.test.ts -t D09
+   × Issue #2: duration feedback regression tests > D09: very large values are not shown in a wrong or exponential form
+Expected: "Duration is too long, but a booking can be at most 120 minutes. Choose 120 minutes or less."
+Received: "Duration is 100000000000000000000 minutes, but a booking can be at most 120 minutes. Choose 120 minutes or less."
+      Tests  1 failed | 8 skipped (9)
+exit code: 1

@@ -1,0 +1,32 @@
+# ~/project (main)
+$ git log --oneline -1 && git rev-parse HEAD && git tag
+47d8728 Baseline: Smart Campus Room Availability Checker (final Practice #12 code, p12-final cc3784b)
+47d8728dfedf4c3ca5c96e3918167d93f428ebe8
+p13-baseline
+exit code: 0
+
+$ git push origin main 2>&1 | tail -1
+Everything up-to-date
+exit code: 0
+
+$ touch .env lowcode-node-red/settings.js && mkdir -p coverage && git check-ignore -v .env node_modules dist coverage lowcode-node-red/settings.js; rm -f .env lowcode-node-red/settings.js; rmdir coverage
+.gitignore:23:.env	.env
+.gitignore:9:node_modules	node_modules
+.gitignore:10:dist	dist
+.gitignore:37:coverage/	coverage
+.gitignore:33:lowcode-node-red/settings.js	lowcode-node-red/settings.js
+exit code: 0
+
+$ git ls-files | grep -Ei '(^|/)\.env|secret|\.pem$|\.key$|settings\.js$|node_modules|dist/' || echo 'no secret or generated files tracked'
+no secret or generated files tracked
+exit code: 0
+
+$ grep -rEn --exclude=package-lock.json '(api[_-]?key|password|token|secret)\s*[:=]\s*["'\''][^"'\'']{8,}' $(git ls-files) || echo 'no hard-coded credentials found'
+lowcode-node-red/settings.example.js:10:        users: [{ username: "admin", password: "<bcrypt hash, see README>", permissions: "*" }]
+exit code: 0
+
+$ npm run check 2>&1 | grep -E 'Test Files|Tests |✓ built|error|problem' 
+ Test Files  10 passed (10)
+      Tests  71 passed (71)
+✓ built in 2.06s
+exit code: 0

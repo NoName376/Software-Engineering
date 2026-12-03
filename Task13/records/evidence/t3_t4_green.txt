@@ -1,0 +1,37 @@
+# ~/project (fix/duration-feedback)
+$ npx vitest run src/lib/contract/ --reporter=verbose 2>&1 | grep -E '(✓|×).*(D0|T5|C01|C03)' | sed 's#src/lib/contract/##' | cut -c1-108
+ ✓ contract.test.ts > Practice #12 shared tests T1–T8 (code-based) > 'T5': '11:00' + '121' min, blocked=
+ ✓ contract.test.ts > Practice #12 extra validation cases (AC6) > C01: messages for the shared cases
+ ✓ contract.test.ts > Practice #12 extra validation cases (AC6) > C03: boundaries – 120 min allowed, sta
+ ✓ duration-feedback.test.ts > Issue #2: duration feedback regression tests > D01: 121 minutes is rejected
+ ✓ duration-feedback.test.ts > Issue #2: duration feedback regression tests > D02: 120 minutes (the limit)
+ ✓ duration-feedback.test.ts > Issue #2: duration feedback regression tests > D03: 0 minutes is still INVA
+ ✓ duration-feedback.test.ts > Issue #2: duration feedback regression tests > D04: overlap is unchanged (0
+ ✓ duration-feedback.test.ts > Issue #2: duration feedback regression tests > D05: blocked room is unchang
+ ✓ duration-feedback.test.ts > Issue #2: duration feedback regression tests > D06: adjacent intervals are 
+ ✓ duration-feedback.test.ts > Issue #2: duration feedback regression tests > D07: a duration over the lim
+ ✓ duration-feedback.test.ts > Issue #2: duration feedback regression tests > D08: the fictional bookings 
+exit code: 0
+
+$ npm run check 2>&1 | grep -E 'Test Files|Tests |✓ built|error'
+ Test Files  11 passed (11)
+      Tests  79 passed (79)
+✓ built in 2.33s
+exit code: 0
+
+$ git diff --stat main -- src/lib/availability.ts src/lib/booking.ts src/lib/data.ts src/lib/types.ts src/lib/contract/contract.ts; echo "rule/data files changed: $(git diff --name-only main -- src/lib/availability.ts src/lib/booking.ts src/lib/data.ts src/lib/types.ts src/lib/contract/contract.ts | wc -l)"
+rule/data files changed: 0
+exit code: 0
+
+$ git push -u origin fix/duration-feedback 2>&1 | grep -E 'new branch|set up'
+ * [new branch]      fix/duration-feedback -> fix/duration-feedback
+branch 'fix/duration-feedback' set up to track 'origin/fix/duration-feedback'.
+exit code: 0
+
+$ git switch -q main && echo '// direct change' >> src/main.tsx && git commit -qam 'direct change to main' && git push origin main 2>&1 | grep -E 'error|rejected'; git reset -q --hard origin/main && git switch -q fix/duration-feedback && git log --oneline -1 main
+remote: error: GH006: Protected branch update failed for refs/heads/main.        
+remote: error: Changes must be made through a pull request with 1 approving review and passing checks.        
+ ! [remote rejected] main -> main (pre-receive hook declined)
+error: failed to push some refs to '~/origin.git'
+47d8728 Baseline: Smart Campus Room Availability Checker (final Practice #12 code, p12-final cc3784b)
+exit code: 0

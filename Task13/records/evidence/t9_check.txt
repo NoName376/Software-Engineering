@@ -1,0 +1,22 @@
+# ~/project (clean clone of fix/duration-feedback)
+$ git log --oneline main..HEAD 2>/dev/null || git log --oneline origin/main..HEAD
+df7f55f fix: address review findings S3 and T4 (#1, #2)
+0c73c8e fix(e2e, low-code): keep the shared T5 message the same in both versions (#1)
+3bbc068 fix(validation): clearer message for a duration over 120 minutes (#1)
+a792593 test: regression tests for a 121-minute request (#2)
+exit code: 0
+
+$ npm ci 2>&1 | grep -E 'added|vulnerab'
+added 319 packages, and audited 320 packages in 5s
+25 vulnerabilities (2 low, 7 moderate, 13 high, 3 critical)
+exit code: 0
+
+$ npm run check 2>&1 | grep -E 'Test Files|Tests |✓ built|error'
+ Test Files  11 passed (11)
+      Tests  80 passed (80)
+✓ built in 2.25s
+exit code: 0
+
+$ git diff --stat origin/main...HEAD | tail -1
+ 7 files changed, 82 insertions(+), 5 deletions(-)
+exit code: 0

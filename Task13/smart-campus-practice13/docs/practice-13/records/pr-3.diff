@@ -1,0 +1,134 @@
+diff --git a/e2e/run_shared_tests.py b/e2e/run_shared_tests.py
+index 8ad0a59..9a3df13 100644
+--- a/e2e/run_shared_tests.py
++++ b/e2e/run_shared_tests.py
+@@ -13,7 +13,7 @@ CASES = [
+     ('T2', '09:30', '60', False, False, 'OVERLAP', 'Unavailable: 09:30–10:30 overlaps the booking 09:00–10:30.'),
+     ('T3', '11:00', '60', True, False, 'ROOM_BLOCKED', 'Unavailable: Athena 101 is blocked.'),
+     ('T4', '11:00', '0', False, False, 'INVALID_DURATION', 'Duration must be a whole number of minutes greater than 0.'),
+-    ('T5', '11:00', '121', False, False, 'DURATION_TOO_LONG', 'Duration must be at most 120 minutes.'),
++    ('T5', '11:00', '121', False, False, 'DURATION_TOO_LONG', 'Duration is 121 minutes, but a booking can be at most 120 minutes. Choose 120 minutes or less.'),
+     ('T6', '07:30', '30', False, False, 'START_IN_PAST', 'Start time must be in the future (after 08:00).'),
+     ('T7', '10:30', '30', False, True, 'OK', 'Available: Athena 101 is free 10:30–11:00.'),
+ ]
+diff --git a/lowcode-node-red/build_flow.py b/lowcode-node-red/build_flow.py
+index cec0b26..d81a4c3 100644
+--- a/lowcode-node-red/build_flow.py
++++ b/lowcode-node-red/build_flow.py
+@@ -107,7 +107,7 @@ MESSAGES = {
+     'ROOM_BLOCKED': (False, '"Unavailable: Athena 101 is blocked."'),
+     'MISSING_START': (False, '"Please enter a start time (HH:MM)."'),
+     'INVALID_DURATION': (False, '"Duration must be a whole number of minutes greater than 0."'),
+-    'DURATION_TOO_LONG': (False, '"Duration must be at most 120 minutes."'),
++    'DURATION_TOO_LONG': (False, '"Duration is " & $string(dur) & " minutes, but a booking can be at most 120 minutes. Choose 120 minutes or less."'),
+     'START_IN_PAST': (False, '"Start time must be in the future (after 08:00)."'),
+     'ENDS_AFTER_MIDNIGHT': (False, '"The booking must end by 24:00."'),
+ }
+diff --git a/lowcode-node-red/flows.json b/lowcode-node-red/flows.json
+index 96b2c3a..81b1b68 100644
+--- a/lowcode-node-red/flows.json
++++ b/lowcode-node-red/flows.json
+@@ -737,7 +737,7 @@
+                 "t": "set",
+                 "p": "payload",
+                 "pt": "msg",
+-                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": false, \"reasonCode\": \"DURATION_TOO_LONG\", \"message\": \"Duration must be at most 120 minutes.\"})",
++                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": false, \"reasonCode\": \"DURATION_TOO_LONG\", \"message\": \"Duration is \" & $string(dur) & \" minutes, but a booking can be at most 120 minutes. Choose 120 minutes or less.\"})",
+                 "tot": "jsonata"
+             }
+         ],
+diff --git a/src/lib/contract/contract.test.ts b/src/lib/contract/contract.test.ts
+index 8127eae..2e424f5 100644
+--- a/src/lib/contract/contract.test.ts
++++ b/src/lib/contract/contract.test.ts
+@@ -37,7 +37,7 @@ describe('Practice #12 extra validation cases (AC6)', () => {
+     expect(msg('09:30', '60')).toBe('Unavailable: 09:30–10:30 overlaps the booking 09:00–10:30.');
+     expect(msg('11:00', '60', true)).toBe('Unavailable: Athena 101 is blocked.');
+     expect(msg('11:00', '0')).toBe('Duration must be a whole number of minutes greater than 0.');
+-    expect(msg('11:00', '121')).toBe('Duration must be at most 120 minutes.');
++    expect(msg('11:00', '121')).toBe('Duration is 121 minutes, but a booking can be at most 120 minutes. Choose 120 minutes or less.');
+     expect(msg('07:30', '30')).toBe('Start time must be in the future (after 08:00).');
+   });
+ 
+diff --git a/src/lib/contract/duration-feedback.test.ts b/src/lib/contract/duration-feedback.test.ts
+new file mode 100644
+index 0000000..54e6696
+--- /dev/null
++++ b/src/lib/contract/duration-feedback.test.ts
+@@ -0,0 +1,58 @@
++import { describe, it, expect } from 'vitest';
++import { checkContract } from './decide';
++import { CONTRACT_BOOKINGS } from './contract';
++
++/**
++ * Issue #2: regression tests for the duration limit (Issue #1 message).
++ * D01–D03 boundaries, D04–D07 decisions that must not change, D08 data unchanged.
++ */
++const run = (start: string, durationMinutes: string | number, blocked = false) =>
++  checkContract({ start, durationMinutes, blocked });
++
++describe('Issue #2: duration feedback regression tests', () => {
++  it('D01: 121 minutes is rejected with a message that names the entered value, the limit and the fix', () => {
++    expect(run('11:00', '121')).toEqual({
++      available: false,
++      reasonCode: 'DURATION_TOO_LONG',
++      message: 'Duration is 121 minutes, but a booking can be at most 120 minutes. Choose 120 minutes or less.',
++    });
++  });
++
++  it('D02: 120 minutes (the limit) is still available', () => {
++    expect(run('11:00', '120')).toMatchObject({ available: true, reasonCode: 'OK' });
++  });
++
++  it('D03: 0 minutes is still INVALID_DURATION with the old message', () => {
++    expect(run('11:00', '0')).toEqual({
++      available: false,
++      reasonCode: 'INVALID_DURATION',
++      message: 'Duration must be a whole number of minutes greater than 0.',
++    });
++  });
++
++  it('D04: overlap is unchanged (09:30 + 60)', () => {
++    expect(run('09:30', '60')).toMatchObject({ available: false, reasonCode: 'OVERLAP' });
++  });
++
++  it('D05: blocked room is unchanged (11:00 + 60, blocked)', () => {
++    expect(run('11:00', '60', true)).toMatchObject({ available: false, reasonCode: 'ROOM_BLOCKED' });
++  });
++
++  it('D06: adjacent intervals are still available (10:30 + 30, 13:00 + 60)', () => {
++    expect(run('10:30', '30')).toMatchObject({ available: true, reasonCode: 'OK' });
++    expect(run('13:00', '60')).toMatchObject({ available: true, reasonCode: 'OK' });
++  });
++
++  it('D07: a duration over the limit is reported even when the room is blocked (validation first)', () => {
++    expect(run('11:00', '121', true).reasonCode).toBe('DURATION_TOO_LONG');
++  });
++
++  it('D08: the fictional bookings are identical before and after all checks', () => {
++    const before = JSON.stringify(CONTRACT_BOOKINGS);
++    for (const [s, d, b] of [['11:00', '121', false], ['11:00', '120', false], ['11:00', '0', false],
++      ['09:30', '60', false], ['11:00', '60', true], ['10:30', '30', false]] as const) {
++      run(s, d, b);
++    }
++    expect(JSON.stringify(CONTRACT_BOOKINGS)).toBe(before);
++  });
++});
+diff --git a/src/lib/contract/validation.ts b/src/lib/contract/validation.ts
+index 0b1d47f..93f70a1 100644
+--- a/src/lib/contract/validation.ts
++++ b/src/lib/contract/validation.ts
+@@ -26,7 +26,12 @@ export function validateInput(input: ContractInput, now = CONTRACT_NOW): Validat
+     };
+   }
+   if (duration > MAX_DURATION) {
+-    return { ok: false, reasonCode: 'DURATION_TOO_LONG', message: `Duration must be at most ${MAX_DURATION} minutes.` };
++    // Issue #1: name the entered value, the limit and what to do.
++    return {
++      ok: false,
++      reasonCode: 'DURATION_TOO_LONG',
++      message: `Duration is ${duration} minutes, but a booking can be at most ${MAX_DURATION} minutes. Choose ${MAX_DURATION} minutes or less.`,
++    };
+   }
+   if (start <= now) {
+     return {

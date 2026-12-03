@@ -1,0 +1,92 @@
+[
+  {
+    "id": "X1",
+    "input": " + 60 min, blocked=false",
+    "expected": "Unavailable / MISSING_START",
+    "observed": "Unavailable / MISSING_START",
+    "message": "Please enter a start time (HH:MM).",
+    "pass": true,
+    "ms": 114
+  },
+  {
+    "id": "X2",
+    "input": "11:00 +  min, blocked=false",
+    "expected": "Unavailable / INVALID_DURATION",
+    "observed": "Unavailable / INVALID_DURATION",
+    "message": "Duration must be a whole number of minutes greater than 0.",
+    "pass": true,
+    "ms": 81
+  },
+  {
+    "id": "X3",
+    "input": "11:00 + 1.5 min, blocked=false",
+    "expected": "Unavailable / INVALID_DURATION",
+    "observed": "Unavailable / INVALID_DURATION",
+    "message": "Duration must be a whole number of minutes greater than 0.",
+    "pass": true,
+    "ms": 65
+  },
+  {
+    "id": "X4",
+    "input": "11:00 + -10 min, blocked=false",
+    "expected": "Unavailable / INVALID_DURATION",
+    "observed": "Unavailable / INVALID_DURATION",
+    "message": "Duration must be a whole number of minutes greater than 0.",
+    "pass": true,
+    "ms": 61
+  },
+  {
+    "id": "X5",
+    "input": "11:00 + 120 min, blocked=false",
+    "expected": "Available / OK",
+    "observed": "Available / OK",
+    "message": "Available: Athena 101 is free 11:00–13:00.",
+    "pass": true,
+    "ms": 91
+  },
+  {
+    "id": "X6",
+    "input": "08:00 + 30 min, blocked=false",
+    "expected": "Unavailable / START_IN_PAST",
+    "observed": "Unavailable / START_IN_PAST",
+    "message": "Start time must be in the future (after 08:00).",
+    "pass": true,
+    "ms": 95
+  },
+  {
+    "id": "X7",
+    "input": "23:30 + 60 min, blocked=false",
+    "expected": "Unavailable / ENDS_AFTER_MIDNIGHT",
+    "observed": "Unavailable / ENDS_AFTER_MIDNIGHT",
+    "message": "The booking must end by 24:00.",
+    "pass": true,
+    "ms": 81
+  },
+  {
+    "id": "X8",
+    "input": "09:30 + 60 min, blocked=true",
+    "expected": "Unavailable / ROOM_BLOCKED",
+    "observed": "Unavailable / ROOM_BLOCKED",
+    "message": "Unavailable: Athena 101 is blocked.",
+    "pass": true,
+    "ms": 125
+  },
+  {
+    "id": "X9",
+    "input": "13:00 + 60 min, blocked=false",
+    "expected": "Available / OK",
+    "observed": "Available / OK",
+    "message": "Available: Athena 101 is free 13:00–14:00.",
+    "pass": true,
+    "ms": 141
+  },
+  {
+    "id": "T8",
+    "input": "bookings before vs after T1–T7",
+    "expected": "unchanged",
+    "observed": "unchanged",
+    "message": "09:00–10:30 Lecture 14:00–15:00 Seminar",
+    "pass": true,
+    "ms": 0
+  }
+]

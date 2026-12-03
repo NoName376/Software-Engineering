@@ -1,0 +1,24 @@
+# ~/project (fix/duration-feedback df7f55f – UI tests, both versions)
+$ python3 e2e/run_shared_tests.py code http://localhost:4173 ../e2e_fin_code | grep -E '^(T4|T5) |passed' | cut -c1-120
+T4  PASS  11:00 + 0 min, blocked=false           expected Unavailable / INVALID_DURATION observed Unavailable / INVALID_
+T5  PASS  11:00 + 121 min, blocked=false         expected Unavailable / DURATION_TOO_LONG observed Unavailable / DURATIO
+code: 8/8 passed
+exit code: 0
+
+$ python3 e2e/run_shared_tests.py code http://localhost:4173 ../e2e_fin_code_x extra | grep -E '^(X5|X10) |passed' | cut -c1-120
+X5  PASS  11:00 + 120 min, blocked=false         expected Available / OK                 observed Available / OK        
+X10  PASS  11:00 + 99999999999999999999 min, blocked=false expected Unavailable / DURATION_TOO_LONG observed Unavailable
+code: 11/11 passed
+exit code: 0
+
+$ python3 e2e/run_shared_tests.py lowcode http://127.0.0.1:1880 ../e2e_fin_lc | grep -E '^(T4|T5) |passed' | cut -c1-120
+T4  PASS  11:00 + 0 min, blocked=false           expected Unavailable / INVALID_DURATION observed Unavailable / INVALID_
+T5  PASS  11:00 + 121 min, blocked=false         expected Unavailable / DURATION_TOO_LONG observed Unavailable / DURATIO
+lowcode: 8/8 passed
+exit code: 0
+
+$ python3 e2e/run_shared_tests.py lowcode http://127.0.0.1:1880 ../e2e_fin_lc_x extra | grep -E '^(X5|X10) |passed' | cut -c1-120
+X5  PASS  11:00 + 120 min, blocked=false         expected Available / OK                 observed Available / OK        
+X10  PASS  11:00 + 99999999999999999999 min, blocked=false expected Unavailable / DURATION_TOO_LONG observed Unavailable
+lowcode: 11/11 passed
+exit code: 0

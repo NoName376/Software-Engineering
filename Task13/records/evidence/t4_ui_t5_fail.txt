@@ -1,0 +1,17 @@
+# ~/project (fix/duration-feedback at 3bbc068 – shared UI tests, code-based)
+$ python3 e2e/run_shared_tests.py code http://localhost:4303 ../e2e_3bbc | grep -E '^T[0-9]|passed' | cut -c1-120
+T1  PASS  11:00 + 60 min, blocked=false          expected Available / OK                 observed Available / OK        
+T2  PASS  09:30 + 60 min, blocked=false          expected Unavailable / OVERLAP          observed Unavailable / OVERLAP 
+T3  PASS  11:00 + 60 min, blocked=true           expected Unavailable / ROOM_BLOCKED     observed Unavailable / ROOM_BLO
+T4  PASS  11:00 + 0 min, blocked=false           expected Unavailable / INVALID_DURATION observed Unavailable / INVALID_
+T5  FAIL  11:00 + 121 min, blocked=false         expected Unavailable / DURATION_TOO_LONG observed Unavailable / DURATIO
+T6  PASS  07:30 + 30 min, blocked=false          expected Unavailable / START_IN_PAST    observed Unavailable / START_IN
+T7  PASS  10:30 + 30 min, blocked=false          expected Available / OK                 observed Available / OK        
+T8  PASS  bookings before vs after T1–T7         expected unchanged                      observed unchanged           
+code: 7/8 passed
+exit code: 0
+
+$ grep -o "'DURATION_TOO_LONG', '[^']*'" e2e/run_shared_tests.py; python3 -c "import json; print([x['message'] for x in json.load(open('../e2e_3bbc/results.json')) if x['id']=='T5'][0])"
+'DURATION_TOO_LONG', 'Duration must be at most 120 minutes.'
+Duration is 121 minutes, but a booking can be at most 120 minutes. Choose 120 minutes or less.
+exit code: 0

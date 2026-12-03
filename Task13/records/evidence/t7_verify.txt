@@ -1,0 +1,33 @@
+# ~/project (PR head 0c73c8e – read-only verification of AI findings)
+$ npx vitest run src/probe.test.ts 2>&1 | grep -- '->' | cut -c1-118   # S1, S3, T2 probe (scratch test file, not committed)
+"121" -> DURATION_TOO_LONG | Duration is 121 minutes, but a booking can be at most 120 minutes. Choose 120 minutes or 
+"0121" -> DURATION_TOO_LONG | Duration is 121 minutes, but a booking can be at most 120 minutes. Choose 120 minutes or
+"1000000" -> DURATION_TOO_LONG | Duration is 1000000 minutes, but a booking can be at most 120 minutes. Choose 120 min
+"99999999999999999999" -> DURATION_TOO_LONG | Duration is 100000000000000000000 minutes, but a booking can be at most 
+"1111111111111111111111111" -> DURATION_TOO_LONG | Duration is 1.1111111111111111e+24 minutes, but a booking can be at
+"<b>500</b>" -> INVALID_DURATION | Duration must be a whole number of minutes greater than 0.
+" 121 " -> DURATION_TOO_LONG | Duration is 121 minutes, but a booking can be at most 120 minutes. Choose 120 minutes o
+exit code: 0
+
+$ git diff main...HEAD | grep -Ei '^\+.*(api[_-]?key|token|password|secret)' || echo 'S2: no credentials in the diff'; git diff --name-only main...HEAD | grep -E 'package(-lock)?\.json' || echo 'S2: no dependency changes'
+S2: no credentials in the diff
+S2: no dependency changes
+exit code: 0
+
+$ (cd ../wt && npx vitest run src/bench.test.ts 2>&1 | grep median | sed 's/^/main:   /'); npx vitest run src/bench.test.ts 2>&1 | grep median | sed 's/^/branch: /'   # P1
+main:   median ms for 200000 calls: 85.3
+branch: median ms for 200000 calls: 71.0
+exit code: 0
+
+$ git show main:lowcode-node-red/flows.json | python3 -c 'import json,sys; print("P2 nodes main:", len(json.load(sys.stdin)))'; python3 -c 'import json; print("P2 nodes PR:  ", len(json.load(open("lowcode-node-red/flows.json"))))'
+P2 nodes main: 35
+P2 nodes PR:   35
+exit code: 0
+
+$ grep -c 'duration-feedback' AGENTS.md   # T4
+0
+exit code: 1
+
+$ sed -n '46p' src/lib/availability.ts   # M1
+      reason: `Booking exceeds the 120-minute maximum (${interval.end - interval.start} min).`,
+exit code: 0

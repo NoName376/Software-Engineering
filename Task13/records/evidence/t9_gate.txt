@@ -1,0 +1,20 @@
+# ~/project (merge gate check, 2026-12-03)
+$ git log --oneline --graph --all | head -8
+* df7f55f fix: address review findings S3 and T4 (#1, #2)
+* 0c73c8e fix(e2e, low-code): keep the shared T5 message the same in both versions (#1)
+* 3bbc068 fix(validation): clearer message for a duration over 120 minutes (#1)
+* a792593 test: regression tests for a 121-minute request (#2)
+* 47d8728 Baseline: Smart Campus Room Availability Checker (final Practice #12 code, p12-final cc3784b)
+exit code: 0
+
+$ git switch -q main && git merge -q --no-ff fix/duration-feedback -m 'Merge pull request #3 from fix/duration-feedback' && git push origin main 2>&1 | grep -E 'error|rejected'
+remote: error: GH006: Protected branch update failed for refs/heads/main.        
+remote: error: Changes must be made through a pull request with 1 approving review and passing checks.        
+ ! [remote rejected] main -> main (pre-receive hook declined)
+error: failed to push some refs to '~/origin.git'
+exit code: 0
+
+$ git reset -q --hard origin/main && git log --oneline -1 && git switch -q fix/duration-feedback && git status -sb | head -1
+47d8728 Baseline: Smart Campus Room Availability Checker (final Practice #12 code, p12-final cc3784b)
+## fix/duration-feedback...origin/fix/duration-feedback
+exit code: 0

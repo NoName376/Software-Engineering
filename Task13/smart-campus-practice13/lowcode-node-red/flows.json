@@ -1,0 +1,905 @@
+[
+    {
+        "id": "tab_room",
+        "type": "tab",
+        "label": "Room availability (Practice #12)",
+        "disabled": false,
+        "info": "Low-code implementation of the shared contract: one fictional room (Athena 101), fixed current time 08:00, start time + duration (1–120 min) + blocked flag -> available, reasonCode, message. Bookings are read-only."
+    },
+    {
+        "id": "ui_base",
+        "type": "ui-base",
+        "name": "Smart Campus",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "none",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "ui_theme",
+        "type": "ui-theme",
+        "name": "Campus theme",
+        "colors": {
+            "surface": "#2563eb",
+            "primary": "#2563eb",
+            "bgPage": "#f1f5f9",
+            "groupBg": "#ffffff",
+            "groupOutline": "#e2e8f0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "16px",
+            "groupBorderRadius": "12px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "ui_page",
+        "type": "ui-page",
+        "name": "Room Availability – Athena 101",
+        "ui": "ui_base",
+        "path": "/room",
+        "icon": "calendar-clock",
+        "layout": "grid",
+        "theme": "ui_theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "g_req",
+        "type": "ui-group",
+        "name": "Booking request",
+        "page": "ui_page",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "g_book",
+        "type": "ui-group",
+        "name": "Existing bookings (read-only)",
+        "page": "ui_page",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "g_res",
+        "type": "ui-group",
+        "name": "Result",
+        "page": "ui_page",
+        "width": "12",
+        "height": "1",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "inject_start",
+        "type": "inject",
+        "z": "tab_room",
+        "x": 150,
+        "y": 60,
+        "name": "On deploy: load fictional data",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "wires": [
+            [
+                "set_data"
+            ]
+        ]
+    },
+    {
+        "id": "set_data",
+        "type": "change",
+        "z": "tab_room",
+        "x": 470,
+        "y": 60,
+        "name": "Set bookings, now = 08:00, table rows",
+        "rules": [
+            {
+                "t": "set",
+                "p": "bookings",
+                "pt": "flow",
+                "to": "[{\"id\": \"b1\", \"start\": 540, \"end\": 630, \"label\": \"Lecture\"}, {\"id\": \"b2\", \"start\": 840, \"end\": 900, \"label\": \"Seminar\"}]",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "now",
+                "pt": "flow",
+                "to": "480",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; $flowContext(\"bookings\").{\"Booking\": $f(start) & \"–\" & $f(end), \"Type\": label})",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "ui_table"
+            ]
+        ]
+    },
+    {
+        "id": "ui_table",
+        "type": "ui-table",
+        "z": "tab_room",
+        "x": 760,
+        "y": 60,
+        "group": "g_book",
+        "name": "Bookings table",
+        "label": "",
+        "order": 1,
+        "width": "0",
+        "height": "0",
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": false,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_form",
+        "type": "ui-form",
+        "z": "tab_room",
+        "x": 150,
+        "y": 160,
+        "group": "g_req",
+        "name": "Booking request form",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Start time",
+                "key": "start",
+                "type": "time",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Duration (minutes)",
+                "key": "duration",
+                "type": "number",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Room is blocked",
+                "key": "blocked",
+                "type": "switch",
+                "required": false,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "start": "",
+            "duration": "",
+            "blocked": false
+        },
+        "payload": "",
+        "submit": "Check availability",
+        "cancel": "Reset",
+        "resetOnSubmit": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "wires": [
+            [
+                "collect"
+            ]
+        ]
+    },
+    {
+        "id": "collect",
+        "type": "change",
+        "z": "tab_room",
+        "x": 400,
+        "y": 160,
+        "name": "Collect inputs (as text)",
+        "rules": [
+            {
+                "t": "set",
+                "p": "start",
+                "pt": "msg",
+                "to": "$type(payload.start) = \"string\" ? $trim(payload.start) : \"\"",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "duration",
+                "pt": "msg",
+                "to": "$type(payload.duration) = \"number\" ? $string(payload.duration) : ($type(payload.duration) = \"string\" ? $trim(payload.duration) : \"\")",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "blocked",
+                "pt": "msg",
+                "to": "payload.blocked = true",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "bookings",
+                "pt": "msg",
+                "to": "bookings",
+                "tot": "flow",
+                "dc": true
+            }
+        ],
+        "wires": [
+            [
+                "sw_start"
+            ]
+        ]
+    },
+    {
+        "id": "sw_start",
+        "type": "switch",
+        "z": "tab_room",
+        "x": 640,
+        "y": 160,
+        "name": "AC6: start is HH:MM?",
+        "property": "start",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "regex",
+                "v": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+                "vt": "str",
+                "case": false
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "sw_dur_int"
+            ],
+            [
+                "r_MISSING_START"
+            ]
+        ]
+    },
+    {
+        "id": "sw_dur_int",
+        "type": "switch",
+        "z": "tab_room",
+        "x": 900,
+        "y": 160,
+        "name": "AC2/AC6: whole minutes?",
+        "property": "duration",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "regex",
+                "v": "^[0-9]+$",
+                "vt": "str",
+                "case": false
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "to_min"
+            ],
+            [
+                "r_INVALID_DURATION"
+            ]
+        ]
+    },
+    {
+        "id": "to_min",
+        "type": "change",
+        "z": "tab_room",
+        "x": 1160,
+        "y": 160,
+        "name": "Convert to minutes",
+        "rules": [
+            {
+                "t": "set",
+                "p": "startMin",
+                "pt": "msg",
+                "to": "$number($substringBefore(start, \":\")) * 60 + $number($substringAfter(start, \":\"))",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "dur",
+                "pt": "msg",
+                "to": "$number(duration)",
+                "tot": "jsonata"
+            },
+            {
+                "t": "set",
+                "p": "endMin",
+                "pt": "msg",
+                "to": "startMin + dur",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "sw_dur_pos"
+            ]
+        ]
+    },
+    {
+        "id": "sw_dur_pos",
+        "type": "switch",
+        "z": "tab_room",
+        "x": 150,
+        "y": 260,
+        "name": "AC2: duration > 0?",
+        "property": "dur",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "0",
+                "vt": "num"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "sw_dur_max"
+            ],
+            [
+                "r_INVALID_DURATION"
+            ]
+        ]
+    },
+    {
+        "id": "sw_dur_max",
+        "type": "switch",
+        "z": "tab_room",
+        "x": 400,
+        "y": 260,
+        "name": "AC2: duration <= 120?",
+        "property": "dur",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "lte",
+                "v": "120",
+                "vt": "num"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "sw_future"
+            ],
+            [
+                "r_DURATION_TOO_LONG"
+            ]
+        ]
+    },
+    {
+        "id": "sw_future",
+        "type": "switch",
+        "z": "tab_room",
+        "x": 640,
+        "y": 260,
+        "name": "AC1: start after now?",
+        "property": "startMin",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "now",
+                "vt": "flow"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "sw_midnight"
+            ],
+            [
+                "r_START_IN_PAST"
+            ]
+        ]
+    },
+    {
+        "id": "sw_midnight",
+        "type": "switch",
+        "z": "tab_room",
+        "x": 880,
+        "y": 260,
+        "name": "Ends by 24:00?",
+        "property": "endMin",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "lte",
+                "v": "1440",
+                "vt": "num"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "sw_blocked"
+            ],
+            [
+                "r_ENDS_AFTER_MIDNIGHT"
+            ]
+        ]
+    },
+    {
+        "id": "sw_blocked",
+        "type": "switch",
+        "z": "tab_room",
+        "x": 1120,
+        "y": 260,
+        "name": "AC4: room blocked?",
+        "property": "blocked",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "true"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "r_ROOM_BLOCKED"
+            ],
+            [
+                "find_clash"
+            ]
+        ]
+    },
+    {
+        "id": "find_clash",
+        "type": "change",
+        "z": "tab_room",
+        "x": 190,
+        "y": 360,
+        "name": "AC3: find overlapping booking",
+        "rules": [
+            {
+                "t": "set",
+                "p": "clash",
+                "pt": "msg",
+                "to": "$$.bookings[start < $$.endMin and $$.startMin < end][0]",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "sw_clash"
+            ]
+        ]
+    },
+    {
+        "id": "sw_clash",
+        "type": "switch",
+        "z": "tab_room",
+        "x": 450,
+        "y": 360,
+        "name": "Overlap found?",
+        "property": "clash",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "null"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "wires": [
+            [
+                "r_OK"
+            ],
+            [
+                "r_OVERLAP"
+            ]
+        ]
+    },
+    {
+        "id": "r_OK",
+        "type": "change",
+        "z": "tab_room",
+        "x": 230,
+        "y": 460,
+        "name": "Result: OK",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": true, \"reasonCode\": \"OK\", \"message\": \"Available: Athena 101 is free \" & $f(startMin) & \"–\" & $f(endMin) & \".\"})",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_OVERLAP",
+        "type": "change",
+        "z": "tab_room",
+        "x": 610,
+        "y": 460,
+        "name": "Result: OVERLAP",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": false, \"reasonCode\": \"OVERLAP\", \"message\": \"Unavailable: \" & $f(startMin) & \"–\" & $f(endMin) & \" overlaps the booking \" & $f(clash.start) & \"–\" & $f(clash.end) & \".\"})",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_ROOM_BLOCKED",
+        "type": "change",
+        "z": "tab_room",
+        "x": 230,
+        "y": 520,
+        "name": "Result: ROOM_BLOCKED",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": false, \"reasonCode\": \"ROOM_BLOCKED\", \"message\": \"Unavailable: Athena 101 is blocked.\"})",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_MISSING_START",
+        "type": "change",
+        "z": "tab_room",
+        "x": 610,
+        "y": 520,
+        "name": "Result: MISSING_START",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": false, \"reasonCode\": \"MISSING_START\", \"message\": \"Please enter a start time (HH:MM).\"})",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_INVALID_DURATION",
+        "type": "change",
+        "z": "tab_room",
+        "x": 230,
+        "y": 580,
+        "name": "Result: INVALID_DURATION",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": false, \"reasonCode\": \"INVALID_DURATION\", \"message\": \"Duration must be a whole number of minutes greater than 0.\"})",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_DURATION_TOO_LONG",
+        "type": "change",
+        "z": "tab_room",
+        "x": 610,
+        "y": 580,
+        "name": "Result: DURATION_TOO_LONG",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": false, \"reasonCode\": \"DURATION_TOO_LONG\", \"message\": \"Duration is \" & (dur <= 9007199254740991 ? $string(dur) & \" minutes\" : \"too long\") & \", but a booking can be at most 120 minutes. Choose 120 minutes or less.\"})",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_START_IN_PAST",
+        "type": "change",
+        "z": "tab_room",
+        "x": 230,
+        "y": 640,
+        "name": "Result: START_IN_PAST",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": false, \"reasonCode\": \"START_IN_PAST\", \"message\": \"Start time must be in the future (after 08:00).\"})",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "r_ENDS_AFTER_MIDNIGHT",
+        "type": "change",
+        "z": "tab_room",
+        "x": 610,
+        "y": 640,
+        "name": "Result: ENDS_AFTER_MIDNIGHT",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "($f := function($m){ $pad($string($floor($m/60)), -2, \"0\") & \":\" & $pad($string($m % 60), -2, \"0\") }; {\"available\": false, \"reasonCode\": \"ENDS_AFTER_MIDNIGHT\", \"message\": \"The booking must end by 24:00.\"})",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "show"
+            ]
+        ]
+    },
+    {
+        "id": "show",
+        "type": "change",
+        "z": "tab_room",
+        "x": 980,
+        "y": 500,
+        "name": "Decision label",
+        "rules": [
+            {
+                "t": "set",
+                "p": "decision",
+                "pt": "msg",
+                "to": "payload.available ? \"Available\" : (payload.reasonCode in [\"MISSING_START\", \"INVALID_DURATION\", \"DURATION_TOO_LONG\", \"START_IN_PAST\", \"ENDS_AFTER_MIDNIGHT\"] ? \"Invalid input\" : \"Unavailable\")",
+                "tot": "jsonata"
+            }
+        ],
+        "wires": [
+            [
+                "t_decision",
+                "t_message",
+                "t_reason",
+                "log"
+            ]
+        ]
+    },
+    {
+        "id": "t_decision",
+        "type": "ui-text",
+        "z": "tab_room",
+        "x": 1240,
+        "y": 440,
+        "group": "g_res",
+        "order": 1,
+        "width": "0",
+        "height": "0",
+        "name": "Decision",
+        "label": "Decision",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#334155",
+        "wrapText": true,
+        "className": "result-decision",
+        "value": "decision",
+        "valueType": "msg"
+    },
+    {
+        "id": "t_message",
+        "type": "ui-text",
+        "z": "tab_room",
+        "x": 1240,
+        "y": 500,
+        "group": "g_res",
+        "order": 2,
+        "width": "0",
+        "height": "0",
+        "name": "Message",
+        "label": "Message",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#334155",
+        "wrapText": true,
+        "className": "result-message",
+        "value": "payload.message",
+        "valueType": "msg"
+    },
+    {
+        "id": "t_reason",
+        "type": "ui-text",
+        "z": "tab_room",
+        "x": 1240,
+        "y": 560,
+        "group": "g_res",
+        "order": 3,
+        "width": "0",
+        "height": "0",
+        "name": "Reason code",
+        "label": "Reason code",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#334155",
+        "wrapText": true,
+        "className": "result-reasonCode",
+        "value": "payload.reasonCode",
+        "valueType": "msg"
+    },
+    {
+        "id": "log",
+        "type": "debug",
+        "z": "tab_room",
+        "x": 1240,
+        "y": 640,
+        "name": "Log decision (console)",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.reasonCode",
+        "statusType": "msg",
+        "wires": []
+    }
+]
